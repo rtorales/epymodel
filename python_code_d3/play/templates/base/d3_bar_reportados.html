@@ -1,0 +1,242 @@
+<script type="text/javascript">
+// Setup svg using Bostock's margin convention
+var margin = {top: 20, right: 160, bottom: 35, left: 30};
+ if (screen.width < 1000) {
+    var width = 260 - margin.left - margin.right,
+         height = 300 - margin.top - margin.bottom;
+ } else {
+     var width = 560 - margin.left - margin.right,
+         height = 600 - margin.top - margin.bottom;
+ }
+ //   var width = 0, height=0
+/* Data in strings like it would be if imported from a csv */
+//fecha, reportados, hospitalizados, uti, fallecidos
+function crearGráfico(fecha) {
+     d3.json("/api/proyecciones_resumen", function (data) {
+        // //eliminar
+        // d3.select("#my_dataviz").select("svg").remove();
+        // //redibujar todo
+        // var svg = d3.select("#my_dataviz")
+        //      .append("svg")
+        //      .attr("width", width + margin.left + margin.right)
+        //      .attr("height", height + margin.top + margin.bottom)
+        //      .append("g")
+        //      .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+        //  const noTruncarDecimales = { maximumFractionDigits: 20 };
+
+        dataset_ant = data;
+         // format month as a date
+        dataset_ant.forEach(function (d) {
+            d.date = d3.time.format("%d-%m-%Y").parse(d.date);
+        });
+        // sort dataset_ant by month
+        dataset_ant.sort(function (x) {
+            return d3.ascending(x.date);
+        });
+        // the date range of available data:
+        var dataXrange = d3.extent(dataset_ant, function (d) { return d.date; });
+        // maximum date range allowed to display
+        var mindate = dataXrange[0],  // use the range of the data
+            maxdate = dataXrange[1]
+        var parse = d3.time.format("%d-%m-%Y");
+
+        //filtrar
+        var contar = 0;
+        var indice = 0;
+        dataset_ant.forEach(function (d) {
+            contar += 1;
+            if (parse(d.date) == fecha) {
+                indice = contar-1;
+            };
+        });
+        dataset_ant.splice(0, indice-1);
+        dataset_ant.splice(indice+1, contar);
+        // Transpose the data into layers
+        dataset = d3.layout.stack()(["Fallecidos", "UTI", "Hospitalizados","Reportados"].map(function (datos) {
+            return dataset_ant.map(function (d) { return { x: d.tipo, y: d[datos] };});
+        }));
+        // // Set x, y and colors
+        //  var x = d3.scale.ordinal()
+        //      .domain(dataset[0].map(function (d) { return d.x; }))
+        //      .rangeRoundBands([10, width - 10], 0.02);
+        // var y = d3.scale.linear()
+        //     .domain([0, d3.max(dataset, function (d) { return d3.max(d, function (d) { return d.y0 + d.y; }); })])
+        //     .range([height, 0]);
+        // var colors = ["#b33040", "#d25c4d", "#f2b447", "#d9d574"];
+        // // Define and draw axes
+        // var yAxis = d3.svg.axis()
+        //     .scale(y)
+        //     .orient("left")
+        //     .ticks(5)
+        //     .tickSize(-width, 0, 0)
+        //     .tickFormat(function (d) { return d });
+        // var xAxis = d3.svg.axis()
+        //     .scale(x)
+        //     .orient("bottom")
+        //     //.tickFormat((d, i) => ['MSPyBS', 'Proyectado'][i]);
+        //     //.tickFormat(['MSPyBS', 'Proyectado']);
+        // svg.append("g")
+        //     .attr("class", "y axis")
+        //     .call(yAxis);
+        // svg.append("g")
+        //     .attr("class", "x axis")
+        //     .attr("transform", "translate(0," + height + ")")
+        //     .call(xAxis);
+        // // Create groups for each series, rects for each segment
+        // var groups = svg.selectAll("g.cost")
+        //     .data(dataset)
+        //     .enter().append("g")
+        //     .attr("class", "cost")
+        //     .style("fill", function (d, i) { return colors[i]; });
+        // var rect = groups.selectAll("rect")
+        //     .data(function (d) { return d; })
+        //     .enter()
+        //     .append("rect")
+        //     .attr("x", function (d) { return x(d.x); })
+        //     .attr("y", function (d) { return y(d.y0 + d.y); })
+        //     .attr("height", function (d) { return y(d.y0) - y(d.y0 + d.y); })
+        //     .attr("width", x.rangeBand())
+        //     .on("mouseover", function () { tooltip.style("display", null); })
+        //     .on("mouseout", function () { tooltip.style("display", "none"); })
+        //     .on("mousemove", function (d) {
+        //         var xPosition = d3.mouse(this)[0] - 15;
+        //         var yPosition = d3.mouse(this)[1] - 25;
+        //         tooltip.attr("transform", "translate(" + xPosition + "," + yPosition + ")");
+        //         tooltip.select("text").text(d.y);
+        //     });
+        // // Draw legend
+        // var legend = svg.selectAll(".legend")
+        //     .data(colors)
+        //     .enter().append("g")
+        //     .attr("class", "legend")
+        //     .attr("transform", function (d, i) { return "translate(30," + i * 19 + ")"; });
+        // legend.append("rect")
+        //     .attr("x", width - 18)
+        //     .attr("width", 18)
+        //     .attr("height", 18)
+        //     .style("fill", function (d, i) { return colors.slice().reverse()[i]; });
+        // legend.append("text")
+        //     .attr("x", width + 5)
+        //     .attr("y", 9)
+        //     .attr("dy", ".35em")
+        //     .style("text-anchor", "start")
+        //     .text(function (d, i) {
+        //         switch (i) {
+        //             case 0: return "Reportados";
+        //             case 1: return "Hospitalizados";
+        //             case 2: return "UTI";
+        //             case 3: return "Fallecidos";
+        //         }
+        //     });
+
+        
+        //  // Prep the tooltip bits, initial display is hidden
+        //  var tooltip = svg.append("g")
+        //      .attr("class", "tooltip")
+        //      .style("display", "none");
+
+        //  tooltip.append("rect")
+        //      .attr("width", 30)
+        //      .attr("height", 20)
+        //      .attr("fill", "white")
+        //      .style("opacity", 0.5);
+
+        //  tooltip.append("text")
+        //      .attr("x", 15)
+        //      .attr("dy", "1.2em")
+        //      .style("text-anchor", "middle")
+        //      .attr("font-size", "12px")
+        //      .attr("font-weight", "bold");
+
+        //FUNCIONES
+        $(document).ready(function () {
+            $('.date').datepicker({
+                startDate: mindate,
+                endDate: maxdate,
+                format: "dd-mm-yyyy",
+                clearBtn: true,
+                language: "es",
+                autoclose: true
+            });
+            $('#dateReport').val(fecha);
+        });
+        /* Para obtener el valor */
+        var escenario = document.getElementById("escenario").value;
+        var Reportados, Hospitalizados, UTI, Fallecidos, explicacion, r;
+        dataset_ant.forEach(function (d) {
+             if (parse(d.date) == fecha) {
+                switch (escenario) {
+                    case 'proy':
+                        Reportados = (Math.round(d.Reportados));
+                        Hospitalizados = (Math.round(d.Hospitalizados));
+                        UTI = (Math.round(d.UTI));
+                        Fallecidos = (Math.round(d.Fallecidos));
+                        r = (d.R);
+                        explicacion = 'Projection using the last value of the transmissibility.'
+                        break;
+                    case 'm2w':
+                        Reportados = (Math.round(d.Reportadosm2w));
+                        Hospitalizados = (Math.round(d.Hospitalizadosm2w));
+                        UTI = (Math.round(d.UTIm2w));
+                        Fallecidos = (Math.round(d.Fallecidosm2w));
+                        r = (d.Rm2w);
+                        explicacion = 'Scenario using the average transmissibility of the last month.'
+                        break;
+                    case 'X10p':
+                        Reportados = (Math.round(d.ReportadosX10p));
+                        Hospitalizados = (Math.round(d.HospitalizadosX10p));
+                        UTI = (Math.round(d.UTIX10p));
+                        Fallecidos = (Math.round(d.FallecidosX10p));
+                        r = (d.RX10p);
+                        explicacion = 'Scenario assuming that the measures are relaxed by 10% with respect to the last month.'
+                        break;
+                    case 'X20p':
+                        Reportados = (Math.round(d.ReportadosX20p));
+                        Hospitalizados = (Math.round(d.HospitalizadosX20p));
+                        UTI = (Math.round(d.UTIX20p));
+                        Fallecidos = (Math.round(d.FallecidosX20p));
+                        r = (d.RX20p);
+                        explicacion = 'Scenario assuming that the measures are tightened by 20% with respect to the last month.'
+                        break;
+                    case 'eq':
+                        Reportados = (Math.round(d.Reportadoseq));
+                        Hospitalizados = (Math.round(d.Hospitalizadoseq));
+                        UTI = (Math.round(d.UTIeq));
+                        Fallecidos = (Math.round(d.Fallecidoseq));
+                        r = (d.Req);
+                        explicacion = 'Scenario for the plateau (Replay number equal to unity).'
+                        break;
+                    case 'q25':
+                        Reportados = (Math.round(d.Reportadosq25));
+                        Hospitalizados = (Math.round(d.Hospitalizadosq25));
+                        UTI = (Math.round(d.UTIq25));
+                        Fallecidos = (Math.round(d.Fallecidosq25));
+                        r = (d.R25);
+                        explicacion = 'Scenario using the representative low contagion rate history in Paraguay.'
+                        break;
+                    case 'q75':
+                        Reportados = (Math.round(d.Reportadosq75));
+                        Hospitalizados = (Math.round(d.Hospitalizadosq75));
+                        UTI = (Math.round(d.UTIq75));
+                        Fallecidos = (Math.round(d.Fallecidosq75));
+                        r = (d.R75);
+                        explicacion = 'Scenario using the historical representative high contagion rate in Paraguay.'
+                        break;
+                    default:
+                        break;
+                }
+                document.getElementsByName('proy_reportados')[0].placeholder = Reportados;
+                document.getElementsByName('proy_hospitalizados')[0].placeholder = Hospitalizados;
+                document.getElementsByName('proy_UTI')[0].placeholder = UTI;
+                document.getElementsByName('proy_fallecidos')[0].placeholder = Fallecidos;
+                document.getElementsByName('proy_r')[0].placeholder = r;
+                //cambiar descripción
+                document.getElementsByName('explicacion')[0].placeholder = explicacion;
+             };
+         });
+
+    });   
+}
+//Llamar funciones
+crearGráfico('30-05-2021')
+</script>

@@ -1,0 +1,24 @@
+{% load static %}
+{% load i18n %}
+<div class="section-title">
+    <h2>{% trans "Effective Reproduction Number" %}</h2>
+</div>
+<div class="row  justify-content-center">
+    <div class="col-lg-12 pt-3 pt-lg-0 content  justify-content-center">
+        <p>{% trans "The effective reproduction number, R, represents the number of new cases that is generated from a positive case, according to cases reported by the Ministry of Public Health and Social Welfare of Paraguay." %}
+        </p>
+        <p>{% trans "When R = 1, each positive case infects only one more person and in this case the epidemic remains stable, observing a plateau in the number of cases." %}
+        </p>
+        <p>{% trans "When R is greater than 1, each positive case infects more than one person and in this case the epidemic is expanding and increases positive cases." %}
+        </p>
+        <p>{% trans "When R is less than 1, each positive case infects (on average) less than one person, and in this case the epidemic is in contraction and decreases positive cases." %}
+        </p>
+    </div>
+</div>
+<div class="row seccion_grap iconbox-blue">
+    <div class="d-flex justify-content-center">
+        <!--<button id='saveButton'>Export my D3 visualization to PNG</button>-->
+        <div id="metric-reproduccion"></div>
+        {% include 'base/d3_linear.html' %}
+    </div>
+</div>

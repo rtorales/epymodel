@@ -1,0 +1,323 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-12-24 10:32-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: d3ex/settings.py:122
+msgid "Español"
+msgstr "Español"
+
+#: d3ex/settings.py:123
+msgid "Inglés"
+msgstr "Inglés"
+
+#: play/templates/base/page_header_menu.html:12
+msgid "Inicio"
+msgstr "Inicio"
+
+#: play/templates/base/page_header_menu.html:13
+#: play/templates/base/page_reportados_titulo.html:4
+msgid "Proyecciones"
+msgstr "Proyecciones"
+
+#: play/templates/base/page_header_menu.html:15
+#: play/templates/base/page_reportados_titulo.html:39
+msgid "Reportados"
+msgstr "Reportados"
+
+#: play/templates/base/page_header_menu.html:16
+#: play/templates/base/page_reportados_titulo.html:46
+msgid "Hospitalizados"
+msgstr "Hospitalizados"
+
+#: play/templates/base/page_header_menu.html:17
+#: play/templates/base/page_reportados_titulo.html:53
+msgid "UTI"
+msgstr "UTI"
+
+#: play/templates/base/page_header_menu.html:18
+#: play/templates/base/page_reportados_titulo.html:60
+msgid "Fallecidos"
+msgstr "Fallecidos"
+
+#: play/templates/base/page_header_menu.html:21
+msgid "Nro. Reproducción Efectiva"
+msgstr "Nro. Reproducción Efectiva"
+
+#: play/templates/base/page_header_menu.html:22 play/templates/graph.html:58
+#: play/templates/prueba.html:59
+msgid "Proporciones"
+msgstr "Proporciones"
+
+#: play/templates/base/page_header_menu.html:23
+msgid "Explicación Modelo"
+msgstr "Explicación Modelo"
+
+#: play/templates/base/page_header_menu.html:24 play/templates/graph.html:124
+#: play/templates/prueba.html:125
+msgid "Equipo"
+msgstr "Equipo"
+
+#: play/templates/base/page_header_menu.html:36
+msgid "Descargar Datos"
+msgstr "Descargar Datos"
+
+#: play/templates/base/page_header_menu.html:49 play/templates/graph.html:10
+#: play/templates/prueba.html:10
+msgid "Proyecciones de Covid-19 en Paraguay"
+msgstr "Proyecciones de Covid-19 en Paraguay"
+
+#: play/templates/base/page_header_menu.html:50
+msgid ""
+"La publicación se realizó en el marco del proyecto PINV20-40 cofinanciado "
+"por el Consejo Nacional de Ciencia y Tecnología (CONACYT) con recursos del "
+"FEEI"
+msgstr ""
+"La publicación se realizó en el marco del proyecto PINV20-40 cofinanciado "
+"por el Consejo Nacional de Ciencia y Tecnología (CONACYT) con recursos del "
+"FEEI"
+
+#: play/templates/base/page_reportados_graficos.html:5
+msgid "Proyección de <b>posibles nuevos Infectados/Reportados diarios</b>"
+msgstr "Proyección de <b>posibles nuevos Infectados/Reportados diarios</b>"
+
+#: play/templates/base/page_reportados_graficos.html:14
+msgid ""
+"Proyección de <b>hospitalizados diarios</b> con capacidad ilimitada de camas"
+msgstr ""
+"Proyección de <b>hospitalizados diarios</b> con capacidad ilimitada de camas"
+
+#: play/templates/base/page_reportados_graficos.html:23
+msgid ""
+"Proyección de <b>hospitalizados UTI diarios</b> con capacidad ilimitada de "
+"camas"
+msgstr ""
+"Proyección de <b>hospitalizados UTI diarios</b> con capacidad ilimitada de "
+"camas"
+
+#: play/templates/base/page_reportados_graficos.html:32
+msgid "Proyección de <b>Fallecidos diarios</b>"
+msgstr "Proyección de <b>Fallecidos diarios</b>"
+
+#: play/templates/base/page_reportados_titulo.html:9
+msgid "Seleccionar Escenario:"
+msgstr "Seleccionar Escenario:"
+
+#: play/templates/base/page_reportados_titulo.html:21
+msgid "Consultar Fecha:"
+msgstr "Consultar Fecha:"
+
+#: play/templates/base/page_reportados_titulo.html:33
+#: play/templates/base/page_reportados_titulo.html:159
+msgid "Proyección"
+msgstr "Proyección"
+
+#: play/templates/base/page_reportados_titulo.html:69
+msgid "Número de reproducción Efectiva"
+msgstr "Número de reproducción Efectiva"
+
+#: play/templates/base/page_reportados_titulo.html:90
+msgid "Datos adicionales sobre gráficos"
+msgstr "Datos adicionales sobre gráficos"
+
+#: play/templates/base/page_reportados_titulo.html:103
+msgid "Reportados diarios según datos proveídos por el MSPyBS."
+msgstr "Reportados diarios según datos proveídos por el MSPyBS."
+
+#: play/templates/base/page_reportados_titulo.html:109
+msgid "Escenarios con históricos de los ritmos de contagio en Paraguay"
+msgstr "Escenarios con históricos de los ritmos de contagio en Paraguay"
+
+#: play/templates/base/page_reportados_titulo.html:119
+msgid "Escenario para la meseta (Número de reproducción igual a la unidad)."
+msgstr "Escenario para la meseta (Número de reproducción igual a la unidad)."
+
+#: play/templates/base/page_reportados_titulo.html:128
+msgid ""
+"Escenario usando el histórico de ritmo de contagio bajo representativo en "
+"Paraguay."
+msgstr ""
+"Escenario usando el histórico de ritmo de contagio bajo representativo en "
+"Paraguay."
+
+#: play/templates/base/page_reportados_titulo.html:137
+msgid ""
+"Escenario usando el histórico de ritmo de contagio alto representativo en "
+"Paraguay."
+msgstr ""
+"Escenario usando el histórico de ritmo de contagio alto representativo en "
+"Paraguay."
+
+#: play/templates/base/page_reportados_titulo.html:142
+msgid "Escenarios supuestos en caso de mantener las medidas actuales"
+msgstr "Escenarios supuestos en caso de mantener las medidas actuales"
+
+#: play/templates/base/page_reportados_titulo.html:151
+msgid "Medidas del último mes"
+msgstr "Medidas del último mes"
+
+#: play/templates/base/page_reportados_titulo.html:153
+msgid "Escenario usando la transmisibilidad promedio del último mes."
+msgstr "Escenario usando la transmisibilidad promedio del último mes."
+
+#: play/templates/base/page_reportados_titulo.html:162
+msgid "Proyección usando el último valor de la transmisibilidad."
+msgstr "Proyección usando el último valor de la transmisibilidad."
+
+#: play/templates/base/page_reportados_titulo.html:168
+#, python-format
+msgid "10%% de aumento/relajamiento"
+msgstr "10%% de aumento/relajamiento"
+
+#: play/templates/base/page_reportados_titulo.html:171
+#, python-format
+msgid ""
+"Escenario suponiendo que se relajan las medidas en un 10%% con respecto al "
+"último mes."
+msgstr ""
+"Escenario suponiendo que se relajan las medidas en un 10%% con respecto al "
+"último mes."
+
+#: play/templates/base/page_reportados_titulo.html:177
+#, python-format
+msgid "20%% de reducción/contención"
+msgstr "20%% de reducción/contención"
+
+#: play/templates/base/page_reportados_titulo.html:180
+#, python-format
+msgid ""
+"Escenario suponiendo que se endurecen las medidas en un 20%% con respecto al "
+"último mes."
+msgstr ""
+"Escenario suponiendo que se endurecen las medidas en un 20%% con respecto al "
+"último mes."
+
+#: play/templates/base/page_reproduccion.html:4
+msgid "Número de Reproducción Efectivo"
+msgstr "Número de Reproducción Efectivo"
+
+#: play/templates/base/page_reproduccion.html:8
+msgid ""
+"El número de reproducción efectivo, R, representa el número de casos nuevos "
+"que se genera a partir de un caso positivo."
+msgstr ""
+"El número de reproducción efectivo, R, representa el número de casos nuevos "
+"que se genera a partir de un caso positivo."
+
+#: play/templates/base/page_reproduccion.html:9
+msgid ""
+"Este valor varía a lo largo del tiempo y se estiman en base a los datos "
+"oficiales de reportados por el Ministerio de Salud Pública y Bienestar "
+"Social de Paraguay."
+msgstr ""
+"Este valor varía a lo largo del tiempo y se estiman en base a los datos "
+"oficiales de reportados por el Ministerio de Salud Pública y Bienestar "
+"Social de Paraguay."
+
+#: play/templates/base/page_reproduccion.html:11
+msgid ""
+"Cuando R=1, cada caso positivo contagia apenas a una persona más y en este "
+"caso la epidemia se mantiene estable observándose una meseta en el número de "
+"casos."
+msgstr ""
+"Cuando R=1, cada caso positivo contagia apenas a una persona más y en este "
+"caso la epidemia se mantiene estable observándose una meseta en el número de "
+"casos."
+
+#: play/templates/base/page_reproduccion.html:13
+msgid ""
+"Cuando R es mayor a 1, cada caso positivo contagia a más de una persona y en "
+"este caso la epidemia se encuentra en expansión y resulta en un aumento de "
+"casos positivos."
+msgstr ""
+"Cuando R es mayor a 1, cada caso positivo contagia a más de una persona y en "
+"este caso la epidemia se encuentra en expansión y resulta en un aumento de "
+"casos positivos."
+
+#: play/templates/base/page_reproduccion.html:15
+msgid ""
+"Cuando R es menor a 1, cada caso positivo contagia (en promedio) a menos de "
+"una persona, y en este caso la epidemia se encuentra en contracción y "
+"resulta en una disminución de los casos positivos."
+msgstr ""
+"Cuando R es menor a 1, cada caso positivo contagia (en promedio) a menos de "
+"una persona, y en este caso la epidemia se encuentra en contracción y "
+"resulta en una disminución de los casos positivos."
+
+#: play/templates/graph.html:38 play/templates/prueba.html:38
+msgid "Susceptibles e Inmunes"
+msgstr "Susceptibles e Inmunes"
+
+#: play/templates/graph.html:62 play/templates/prueba.html:63
+msgid ""
+"En la gráfica se observa la evolución de las proporciones de los casos "
+"positivos que pasan a casos de hospitalizados, unidad de cuidados intensivos "
+"y fallecidos:"
+msgstr ""
+"En la gráfica se observa la evolución de las proporciones de los casos "
+"positivos que pasan a casos de hospitalizados, unidad de cuidados intensivos "
+"y fallecidos:"
+
+#: play/templates/graph.html:69 play/templates/prueba.html:70
+msgid "Proporción de casos hospitalizados que pasan a cuidados intensivos."
+msgstr "Proporción de casos hospitalizados que pasan a cuidados intensivos."
+
+#: play/templates/graph.html:75 play/templates/prueba.html:76
+msgid "Proporción de casos infectados que son hospitalizados."
+msgstr "Proporción de casos infectados que son hospitalizados."
+
+#: play/templates/graph.html:81 play/templates/prueba.html:82
+msgid "Proporción de casos en cuidados intensivos que fallecen."
+msgstr "Proporción de casos en cuidados intensivos que fallecen."
+
+#: play/templates/graph.html:87 play/templates/prueba.html:88
+msgid ""
+"Proporción de casos hospitalizados que fallecen (sin pasar por cuidados "
+"intensivos)."
+msgstr ""
+"Proporción de casos hospitalizados que fallecen (sin pasar por cuidados "
+"intensivos)."
+
+#: play/templates/graph.html:93 play/templates/prueba.html:94
+msgid "proporción de casos infectados que fallecen (sin ser hospitalizados)."
+msgstr "proporción de casos infectados que fallecen (sin ser hospitalizados)."
+
+#: play/templates/graph.html:95 play/templates/prueba.html:96
+#, python-format
+msgid ""
+"El área en color claro representa la incertidumbre con un intervalo de "
+"credibilidad del 95%%."
+msgstr ""
+"El área en color claro representa la incertidumbre con un intervalo de "
+"credibilidad del 95%%."
+
+#: play/templates/graph.html:111 play/templates/prueba.html:112
+msgid "Modelo"
+msgstr "Modelo"
+
+#: play/templates/graph.html:114 play/templates/prueba.html:115
+msgid ""
+"El modelo utilizado para las simulaciones es un modelo basado en "
+"compartimientos. Los detalles pueden consultarse en el siguiente enlace."
+msgstr ""
+"El modelo utilizado para las simulaciones es un modelo basado en "
+"compartimientos. Los detalles pueden consultarse en el siguiente enlace."
+
+#: play/templates/graph.html:116 play/templates/prueba.html:117
+msgid "Más detalles"
+msgstr "Más detalles"

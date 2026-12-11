@@ -1,0 +1,159 @@
+{% load static %}
+{% load i18n %}
+{% include 'base/page_header_include.html' %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>{% trans "Proyecciones de Covid-19 en Paraguay" %}</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+</head>
+
+<body>
+
+    {% include 'base/page_header_menu.html' %}
+    <main id="main">
+        <!-- ======= Estimación reproducción efectivo - About Section ======= -->
+        <section id="portfolio" class="contact">
+            <div class="container">
+                {% include 'base/page_reportados_titulo.html' %}
+                <!--GRÁFICOS-->
+                {% include 'base/page_reportados_graficos.html' %}
+            </div>
+        </section><!-- End About Section -->
+
+        <!-- ======= Estimación reproducción efectivo - About Section ======= -->
+        <section id="susceptibles" class="contact">
+            <div class="container">
+            </div>
+        </section><!-- End About Section -->
+
+        <!-- ======= Proporciones - Services Section ======= -->
+        <section id="services" class="services section-bg">
+            <div class="container">
+                <div class="section-title">
+                    <h2>{% trans "Susceptibles e Inmunes" %}</h2>
+                </div>
+                <div class="section-title">
+                    <p class="description">
+                    <div id="metric-susceptible"></div>
+                    <!-- Create a div where the graph will take place -->
+                    <div id="my_dataviz"></div>
+                    {% include 'base/d3_linear_susceptibles.html' %}
+                    </p>
+                </div>
+            </div>
+            <div class="container">
+                {% include 'base/page_reproduccion.html' %}
+            </div>
+        </section>
+        <!-- End Sevices Section -->
+
+        <!-- ======= Explicación Modelo - about-video Section ======= -->
+        <section id="contact" class="about-video">
+            <div class="container">
+                <div class="section-title">
+                    <h2><b>{% trans "Proporciones" %}</b></h2>
+                </div>
+                <div class="row  justify-content-center">                
+                    <div class="col-lg-12 pt-3 pt-lg-0 content  justify-content-center">
+                        <p>{% trans "En la gráfica se observa la evolución de las proporciones de los casos positivos que pasan a casos de hospitalizados, unidad de cuidados intensivos y fallecidos:" %}</p>
+                        <ul>
+                            <li><svg width="150" height="25">
+                                <g class="scale_button line_eq" transform="translate(0,0)">
+                                    <rect width="150" height="25" rx="1" ry="1" style="fill: #c43cfa;"></rect>
+                                    <text dy="18" dx="5" fill="#FFF" style="font-family: Open Sans, sans-serif;"> Proporción de h -> u </text>
+                                </g>
+                            </svg> {% trans "Proporción de casos hospitalizados que pasan a cuidados intensivos." %}</li>
+                            <li><svg width="150" height="25">
+                                <g class="scale_button line_eq" transform="translate(0,0)">
+                                    <rect width="150" height="25" rx="1" ry="1" style="fill: #5846f8;"></rect>
+                                    <text dy="18" dx="5" fill="#FFF" style="font-family: Open Sans, sans-serif;"> Proporción de i -> h </text>
+                                </g>
+                            </svg> {% trans "Proporción de casos infectados que son hospitalizados." %}</li>
+                            <li><svg width="150" height="25">
+                                <g class="scale_button line_eq" transform="translate(0,0)">
+                                    <rect width="150" height="25" rx="1" ry="1" style="fill: #f0ad4e;"></rect>
+                                    <text dy="18" dx="5" fill="#FFF" style="font-family: Open Sans, sans-serif;"> Proporción de u -> f </text>
+                                </g>
+                            </svg> {% trans "Proporción de casos en cuidados intensivos que fallecen." %}</li>
+                            <li><svg width="150" height="25">
+                                <g class="scale_button line_eq" transform="translate(0,0)">
+                                    <rect width="150" height="25" rx="1" ry="1" style="fill: #48bb48;"></rect>
+                                    <text dy="18" dx="5" fill="#FFF" style="font-family: Open Sans, sans-serif;"> Proporción de h -> f </text>
+                                </g>
+                            </svg> {% trans "Proporción de casos hospitalizados que fallecen (sin pasar por cuidados intensivos)." %}</li>
+                            <li><svg width="150" height="25">
+                                <g class="scale_button line_eq" transform="translate(0,0)">
+                                    <rect width="150" height="25" rx="1" ry="1" style="fill: #fd4444;"></rect>
+                                    <text dy="18" dx="5" fill="#FFF" style="font-family: Open Sans, sans-serif;"> Proporción de i -> f </text>
+                                </g>
+                            </svg>{% trans "proporción de casos infectados que fallecen (sin ser hospitalizados)." %}</li>
+                        </ul>
+                        <p>{% trans "El área en color claro representa la incertidumbre con un intervalo de credibilidad del 95%." %}</p>
+                    </div>
+                    <div class="col-md-12 col-lg-12 d-flex justify-content-center seccion_grap">
+                        <div id="metric-proporcion"></div>
+                        {% include 'base/d3_linear_lamda.html' %}
+                    </div>
+
+                </div>
+
+            </div>
+        </section><!-- End Contact Section -->
+
+        <!-- ======= Cta Section ======= -->
+        <section id="cta" class="cta">
+            <div class="container">
+                <div class="text-center">
+                    <h3>{% trans "Modelo" %}</h3>
+                    <img src="{% static 'img/modelo3.jpeg' %}" alt="" class="img-fluid">
+                    <p style="padding-top: 40px;">
+                        {% trans "El modelo utilizado para las simulaciones es un modelo basado en compartimientos. Los detalles pueden consultarse en el siguiente enlace." %}
+                    </p>
+                    <a class="cta-btn" href="https://www.mdpi.com/2076-3417/11/20/9726/htm" target="_blank">{% trans "Más detalles" %}</a>
+                </div>
+            </div>
+        </section>
+        <!-- ======= Team Section ======= -->
+        <section id="team" class="team section-bg">
+            <div class="container" data-aos="fade-up">
+                <div class="section-title">
+                    <h2>{% trans "Equipo" %}</h2>
+                </div>
+                {% include 'base/page_footer_team.html' %}
+            </div>
+        </section><!-- End Team Section -->
+
+
+    <!-- End Cta Section -->
+
+
+    </main>
+    
+    <!-- End #main -->
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer -->
+
+    <a href="#" class="back-to-top"><i class="ri-arrow-up-line"></i></a>
+    <div id="preloader"></div>
+    <!-- Template Main JS File -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

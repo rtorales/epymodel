@@ -1,0 +1,417 @@
+  /************************
+  * GRÁFICO DE PORPORCIONES
+  ************************/
+
+ /* When there is no data ...*/
+  #metric-proporcion .metric-chart-prop text {
+    font-size: 11px;
+    font-family: 'Roboto', Arial, Tahoma, sans-serif;
+  }
+
+  #metric-proporcion .metric-chart-prop text.no-data {
+    font-size: 16px;
+    font-weight: 100;
+    fill: #d0d0d0;
+    background-color: #FFF;
+  }
+
+  #metric-proporcion .metric-chart-prop rect.no-data {
+    fill: #f5f5f5;
+  }
+
+  /* When there is data ...*/
+
+  /* CB: padding to display better on bl.ocks.org */
+  #metric-proporcion {
+    padding: 15px;
+  }
+
+  #metric-proporcion .metric-chart-prop rect.plot-background {
+    fill: white;
+  }
+
+  /*  IF  */
+  #metric-proporcion .metric-chart-prop path.lineif {
+    fill: none;
+    stroke: #ff0000;
+    /* default, changed in each theme */
+    stroke-width: 3px;
+    clip-path: url(#clip);
+  }
+
+  #metric-proporcion .metric-chart-prop path.areaif {
+    fill: #ffafaf;
+    stroke-width: 1px;
+    stroke: #ff0000;
+    /* CB default, changed in each theme */
+    opacity: 0.6;
+    clip-path: url(#clip);
+  }
+  /*  IF  */
+
+  /*  IH  */
+  #metric-proporcion .metric-chart-prop path.lineih {
+    fill: none;
+    stroke: #1900ff;
+    /* default, changed in each theme */
+    stroke-width: 3px;
+    clip-path: url(#clip);
+  }
+
+  #metric-proporcion .metric-chart-prop path.areaih {
+    fill: #a2a4fa;
+    stroke: #1900ff;
+    stroke-width: 1px;
+    /* CB default, changed in each theme */
+    opacity: 0.6;
+    clip-path: url(#clip);
+  }
+  /*  IH  */
+
+  /*  HU  */
+  #metric-proporcion .metric-chart-prop path.linehu {
+    fill: none;
+    stroke: #d400ff;
+    /* default, changed in each theme */
+    stroke-width: 3px;
+    clip-path: url(#clip);
+  }
+
+  #metric-proporcion .metric-chart-prop path.areahu {
+    fill: #ec8cff;
+    stroke-width: 1px;
+    stroke: #d400ff;
+    /* CB default, changed in each theme */
+    opacity: 0.6;
+    clip-path: url(#clip);
+  }
+  /*  HU  */
+
+  /*  HF  */
+  #metric-proporcion .metric-chart-prop path.linehf {
+    fill: none;
+    stroke: #048500;
+    /* default, changed in each theme */
+    stroke-width: 3px;
+    clip-path: url(#clip);
+  }
+
+  #metric-proporcion .metric-chart-prop path.areahf {
+    fill: #b1f8b1;
+    stroke-width: 1px;
+    stroke: #048500;
+    /* CB default, changed in each theme */
+    opacity: 0.6;
+    clip-path: url(#clip);
+  }
+  /*  HF  */
+
+  /*  UF  */
+    #metric-proporcion .metric-chart-prop path.lineuf {
+      fill: none;
+      stroke: #f0ad4e;
+      /* default, changed in each theme */
+      stroke-width: 2px;
+      clip-path: url(#clip);
+    }
+
+  #metric-proporcion .metric-chart-prop path.areauf {
+    fill: #f7f8b1;
+    stroke: #f0ad4e;
+    /* CB default, changed in each theme */
+    opacity: 0.6;
+    clip-path: url(#clip);
+  }
+  /*  UF  */
+
+
+
+  #metric-proporcion .metric-chart-prop .axis {
+    shape-rendering: crispEdges;
+  }
+
+  #metric-proporcion .metric-chart-prop .x.axis .domain {
+    display: none;
+  }
+
+  #metric-proporcion .metric-chart-prop .x.axis line {
+    stroke: white;
+    opacity: 0.4;
+  }
+
+  #metric-proporcion .metric-chart-prop .context_prop .x.axis line {
+    display: none;
+  }
+
+  #metric-proporcion .metric-chart-prop .y.axis .domain {
+    display: none;
+  }
+
+  #metric-proporcion .metric-chart-prop .y.axis.title {
+    font-size: 13px;
+    font-weight: 100;
+  }
+
+  #metric-proporcion .metric-chart-prop .y.axis line {
+    stroke: #565656;
+    stroke-dasharray: 2, 2;
+    stroke-opacity: 0.3;
+  }
+
+  #metric-proporcion .metric-chart-prop .brush .extent {
+    fill-opacity: .07;
+    shape-rendering: crispEdges;
+    clip-path: url(#clip);
+  }
+
+  #metric-proporcion .metric-chart-prop rect .pane_prop {
+    cursor: move;
+    fill: none;
+    pointer-events: all;
+  }
+
+  /* brush handles  */
+  #metric-proporcion .metric-chart-prop .resize .handle {
+    fill: #555;
+  }
+
+  #metric-proporcion .metric-chart-prop .resize .handle-mini {
+    fill: white;
+    stroke-width: 1px;
+    stroke: #555;
+  }
+
+  #metric-proporcion .metric-chart-prop .scale_button {
+    cursor: pointer;
+  }
+
+  #metric-proporcion .metric-chart-prop .scale_button rect {
+    fill: #eaeaea;
+    cursor: pointer;
+    stroke: #FFF;
+  }
+  #metric-proporcion .metric-chart-prop .scale_button.lamdif rect {
+    fill: #fd4444;
+    cursor: pointer;
+    stroke: #FFF;
+  }
+  #metric-proporcion .metric-chart-prop .scale_button.lamdih rect {
+    fill: #5846f8;
+    cursor: pointer;
+    stroke: #FFF;
+  }
+  #metric-proporcion .metric-chart-prop .scale_button.lamdhu rect {
+    fill: #c43cfa;
+    cursor: pointer;
+    stroke: #FFF;
+  }
+  #metric-proporcion .metric-chart-prop .scale_button.lamdhf rect {
+    fill: #48bb48;
+    cursor: pointer;
+    stroke: #FFF;
+  }
+  #metric-proporcion .metric-chart-prop .scale_button.lamduf rect {
+    fill: #f0ad4e;
+    cursor: pointer;
+    stroke: #FFF;
+  }
+
+  #metric-proporcion .metric-chart-prop .scale_button:hover text {
+    fill: #417DD6;
+    transition: all 0.1s cubic-bezier(.25, .8, .25, 1);
+  }
+
+  #metric-proporcion .metric-chart-prop text#displayDates {
+    font-weight: bold;
+  }
+
+  .legend {
+		font-size: 16px;         
+		font-weight: bold;         
+		text-anchor: start;
+  }
+
+
+
+  /************************
+  * GRÁFICO BETA - INTERVALO DE CONFIANZA
+  ************************/
+
+
+  /* When there is no data ...*/
+  #metric-reproduccion .metric-chart-rep text {
+    font-size: 11px;
+    font-family: Helvetica, Arial, "sans serif";
+  }
+
+  #metric-reproduccion .metric-chart-rep text.no-data {
+    font-size: 16px;
+    font-weight: 100;
+    fill: #d0d0d0;
+  }
+
+  #metric-reproduccion .metric-chart-rep rect.no-data {
+    fill: #f5f5f5;
+  }
+
+  /* When there is data ...*/
+
+  /* CB: padding to display better on bl.ocks.org */
+  #metric-reproduccion {
+    padding: 15px;
+  }
+
+  #metric-reproduccion .metric-chart-rep rect.plot-background {
+    fill: white;
+  }
+
+  /* LINEA ESCALA */
+  #metric-reproduccion .metric-chart-rep path.line_escala {
+    fill: none;
+    stroke: #000000;
+    /* default, changed in each theme */
+    stroke-width: 1.5px;
+    clip-path: url(#clip);
+  }
+  
+  /* FIN LINEA ESCALA */
+  /*  IF  */
+  #metric-reproduccion .metric-chart-rep path.line {
+    fill: none;
+    stroke: #1100ff;
+    /* default, changed in each theme */
+    stroke-width: 3px;
+    clip-path: url(#clip);
+  }
+
+  #metric-reproduccion .metric-chart-rep path.area {
+    fill: #417DD6;
+    stroke-width: 2px;
+    stroke: #1100ff;
+    opacity: 0;
+    clip-path: url(#clip);
+  }
+  /*  IF  */
+
+  #metric-reproduccion .metric-chart-rep .axis {
+    shape-rendering: crispEdges;
+  }
+
+  #metric-reproduccion .metric-chart-rep .x.axis .domain {
+    display: none;
+  }
+
+  #metric-reproduccion .metric-chart-rep .x.axis line {
+    stroke: white;
+    opacity: 0.4;
+  }
+
+  #metric-reproduccion .metric-chart-rep .context_rep .x.axis line {
+    display: none;
+  }
+
+  #metric-reproduccion .metric-chart-rep .y.axis .domain {
+    display: none;
+  }
+
+  #metric-reproduccion .metric-chart-rep .y.axis.title {
+    font-size: 13px;
+    font-weight: 100;
+  }
+
+  #metric-reproduccion .metric-chart-rep .y.axis line {
+    stroke: #565656;
+    stroke-dasharray: 2, 2;
+    stroke-opacity: 0.3;
+  }
+
+  #metric-reproduccion .metric-chart-rep .brush .extent {
+    fill-opacity: .07;
+    shape-rendering: crispEdges;
+    clip-path: url(#clip);
+  }
+
+  #metric-reproduccion .metric-chart-rep rect.pane {
+    cursor: move;
+    fill: none;
+    pointer-events: all;
+  }
+
+  /* brush handles  */
+  #metric-reproduccion .metric-chart-rep .resize .handle {
+    fill: #555;
+  }
+
+  #metric-reproduccion .metric-chart-rep .resize .handle-mini {
+    fill: white;
+    stroke-width: 1px;
+    stroke: #555;
+  }
+
+  #metric-reproduccion .metric-chart-rep .scale_button_rep {
+    cursor: pointer;
+    fill: #FFF;
+  }
+
+  #metric-reproduccion .metric-chart-rep .scale_button_rep rect {
+    fill: #AAA;
+    cursor: pointer;
+  }
+
+  #metric-reproduccion .metric-chart-rep .scale_button_rep:hover text {
+    fill: #000000;
+    transition: all 0.1s cubic-bezier(.25, .8, .25, 1);
+  }
+
+  #metric-reproduccion .metric-chart-rep text#displayDates {
+    font-weight: bold;
+  }
+
+  .legend {
+		font-size: 16px;         
+		font-weight: bold;         
+		text-anchor: start;
+  }
+
+  /*===========
+  /* tooptip 
+  /*=========*/
+
+    .focus circle {
+        fill: #1900ff;
+    }
+
+    .focus text {
+        font-size: 16px;
+    }
+
+    .tooltip_grap {
+        fill: rgba(255, 255, 255, 0.8);
+        stroke: rgb(102, 102, 102);
+    }
+
+    .tooltip_grap-circle {
+      fill: #000000;
+    }
+
+    .tooltip_grap-circle-report {
+      fill: #b6b6b6;
+      stroke-width: 2px;
+      stroke: rgb(0, 0, 0);
+    }
+
+    .tooltip_grap-date,
+    .tooltip_grap-likes,
+    .tooltip_grap-SubR,
+    .tooltip_grap-min,
+    .tooltip_grap-max,
+    .tooltip_grap-reportados,
+    .tooltip_grap-Hospitalizados,
+    .tooltip_grap-X2w {
+        font-weight: bold;
+    }
+
+    .overlay {
+        fill: none;
+        pointer-events: all;
+    }

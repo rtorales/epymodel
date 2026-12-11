@@ -1,0 +1,4 @@
+This is a Brave Rewards publisher verification file.
+
+Domain: uaa.edu.py
+Token: 94ea92b1bdd9535d1b36540ca7d329b94108b1a6ee2bfcc44ef2ea2fc6a64abb

@@ -1,0 +1,30 @@
+Eliminación de filas completamente vacias
+1. Se eliminaron 4 filas completamente vacías (identificadas por código interno, omitido).
+
+Fecha Notificación
+Fecha de Nacimiento
+Fecha Primera Consulta
+Fecha Hospitalización
+Fecha Alta
+Fecha Ingreso UCI
+Fecha Egreso UCI
+Fecha Fallecido
+Fecha Toma
+Fecha Cierre SARS CoV-2
+1. Parseado completo (en caso de error -> NaT).
+
+Fecha Notificación
+Fecha Primera Consulta
+1. Años diferentes a 2020, reemplazar por 2020.
+
+Edad
+1. Si not( 0 <= edad < 100 ), entonces edad = NaN.
+
+Edad Calculada (nueva columna)
+DEF: Fecha Notificación - Fecha de Nacimiento.
+A. Muchas filas presentas diferencias significativas (+10 años) con Edad.
+B. A => Demasiadas inconsistencias entre Edad y Fecha de Nacimiento.
+
+Grupo Etareo Calculado (nueva columna)
+DEF: age_to_age_category(Edad)
+A. Inconsistencias con Grupo Etareo (5085 entradas).

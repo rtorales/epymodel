@@ -1,0 +1,1324 @@
+<script>
+    //datos
+    d3.json("/api/proyeccionH", function (data) {
+        // example data
+        // example data
+        //if (screen.width > 1500) {
+        //    var optwidth = 1500;
+        //} else
+        //screen.width > 1500 &&  
+        if (screen.width > 1000) {
+            var optwidth = 1050;
+            lineas_text = [' -20% ', ' +10% ', ' Last month', ' Percentile75', ' Percentile25 ', ' Plateau '];
+            var button_width = 70;
+        } else if (screen.width < 1000 && screen.width > 700) {
+            var optwidth = 700;
+            lineas_text = [' -20% ', ' +10% ', ' Last month', ' Perc. 75', ' Perc. 25 ', ' Plateau '];
+            var button_width = 60;
+        } else {
+            var optwidth = 350;
+            lineas_text = [' -20% ', ' +10% ', ' Last month', ' Perc. 75', ' Perc. 25 ', ' Plateau '];
+            var button_width = 50;
+        };
+        var optheight = 400;
+        var lineas = []
+        var dataset = [];
+
+        /*
+        * ========================================================================
+        *  Prepare data
+        * ========================================================================
+        */
+        dataset = data;
+        // format month as a date
+        dataset.forEach(function (d) {
+            d.fecha = d3.time.format("%Y-%m-%d").parse(d.fecha);
+        });
+        // sort dataset by month
+        dataset.sort(function (x, y) {
+            return d3.ascending(x.fecha, y.fecha);
+        });
+
+        lineas = ['line_X20p', 'line_X10p', 'line_X2w', 'line_q75', 'line_q25', 'line_eq'];
+
+        /*
+        * ========================================================================
+        *  sizing
+        * ========================================================================
+        */
+
+        /* === Focus chart === */
+        var margin = { top: 20, right: 30, bottom: 150, left: 20 },
+            width = optwidth - margin.left - margin.right,
+            height = optheight - margin.top - margin.bottom;
+        /* === Context chart === */
+        var margin_context = { top: 330, right: 30, bottom: 20, left: 20 },
+            height_context = optheight - margin_context.top - margin_context.bottom;
+
+        /*
+        * ========================================================================
+        *  x and y coordinates
+        * ========================================================================
+        */
+        // the date range of available data:
+        var dataXrange = d3.extent(dataset, function (d) { return d.fecha; });
+        var dataYrange = [0, d3.max(dataset, function (d) { return d.H; })];
+        var dateInit = new Date(dataXrange[1]);
+        var markerInit = new Date(dataXrange[1]);
+
+        // maximum date range allowed to display
+        var mindate = dataXrange[0],  // use the range of the data
+            inidate = dateInit.setDate(dateInit.getDate() - 150), // 90 días para el filtro inicial
+            maxdate = dataXrange[1],
+            marker = markerInit.setDate(markerInit.getDate() - 80);
+
+        var DateFormat = d3.time.format("%d-%m-%Y");
+        var DateFormat2 = d3.time.format("%d-%m-%Y");
+
+        var dynamicDateFormat = timeFormat([
+            [d3.time.format("%Y"), function () { return true; }],
+            [d3.time.format("%m-%Y"), function (d) { return d.getMonth(); }],
+            [d3.time.format("%d-%m-%Y"), function (d) { return d.getDate() != 1; }]
+        ]);
+
+        /* === Focus Chart === */
+        var x = d3.time.scale()
+            .range([0, (width)])
+            .domain(dataXrange);
+        var y = d3.scale.linear()
+            .range([height, 0])
+            .domain(dataYrange);
+
+        if (screen.width < 1000) {
+            var xAxis = d3.svg.axis()
+                .scale(x)
+                .orient("bottom")
+                .tickSize(-(height))
+                .ticks(customTickFunction)
+                .tickFormat(dynamicDateFormat);
+        } else {
+            var xAxis = d3.svg.axis()
+                .scale(x)
+                .orient("bottom")
+                .tickSize(-(height))
+                .ticks(8)
+                .tickFormat(dynamicDateFormat);
+        };
+
+        var yAxis = d3.svg.axis()
+            .scale(y)
+            .ticks(4)
+            .tickSize(-(width))
+            .orient("right");
+
+        /* === Context Chart === */
+        var x2 = d3.time.scale()
+            .range([0, width])
+            .domain([mindate, maxdate]);
+
+        var x_init = d3.time.scale()
+            .range([0, width])
+            .domain([inidate, maxdate]);
+
+        var y2 = d3.scale.linear()
+            .range([height_context, 0])
+            .domain(y.domain());
+
+        if (screen.width < 1000) {
+            var xAxis_context = d3.svg.axis()
+                .scale(x2)
+                .orient("bottom")
+                .ticks(customTickFunction)
+                .tickFormat(dynamicDateFormat);
+        } else {
+            var xAxis_context = d3.svg.axis()
+                .scale(x2)
+                .orient("bottom")
+                .tickFormat(dynamicDateFormat);
+        }
+
+        /*
+        * ========================================================================
+        *  Plotted line and area variables
+        * ========================================================================
+        */
+
+        /* === Focus Chart === */
+
+        //proyecciones anteriores
+        var dailyH = d3.svg.line()
+            .defined(d => !(d.H == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.H); });
+
+        var CapacidadMax = d3.svg.area()
+            .x(function (d) { return x(d.fecha); })
+            .y0((height))
+            .y1(function (d) { return y(d.CapacidadMax); });
+
+        //linea
+        var line = d3.svg.line()
+            .defined(d => !(d.proy == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.proy); });
+
+        var line_eq = d3.svg.line()
+            .defined(d => !(d.eq == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.eq); });
+
+        //semanas
+        var line_X2w = d3.svg.line()
+            .defined(d => !(d.X2w == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.X2w); });
+
+        //var line_X4w = d3.svg.line()
+        //    .defined(d => !(d.X4w == null))
+        //    .x(function (d) { return x(d.fecha); })
+        //    .y(function (d) { return y(d.X4w); });
+
+        //cuartiles
+        var line_q25 = d3.svg.line()
+            .defined(d => !(d.q25 == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.q25); });
+
+        var line_q75 = d3.svg.line()
+            .defined(d => !(d.q75 == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.q75); });
+
+        //proyeccion 10% 20%
+        var line_X10p = d3.svg.line()
+            .defined(d => !(d.X10p == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.X10p); });
+
+        var line_X20p = d3.svg.line()
+            .defined(d => !(d.X20p == null))
+            .x(function (d) { return x(d.fecha); })
+            .y(function (d) { return y(d.X20p); });
+
+        //area de proyección o insertidumbre
+        var Proyeccion = d3.svg.area()
+            .defined(d => !(d.peor == null))
+            .x(function (d) { return x(d.fecha); })
+            .y0(function (d) { return y(d.peor); })
+            .y1(function (d) { return y(d.mejor); });
+
+        /* === Context Chart === */
+        var line_context = d3.svg.line()
+            .defined(d => !(d.proy == null))
+            .x(function (d) { return x2(d.fecha); })
+            .y(function (d) { return y2(d.proy); });
+
+        var line_context_H = d3.svg.line()
+            .defined(d => !(d.H == null))
+            .x(function (d) { return x2(d.fecha); })
+            .y(function (d) { return y2(d.H); });
+
+        /*
+        * ========================================================================
+        *  Variables for brushing and zooming behaviour
+        * ========================================================================
+        */
+
+        var brush = d3.svg.brush()
+            .x(x2)
+            .on("brush", brushed)
+            .on("brushend", brushend);
+
+        var zoom = d3.behavior.zoom()
+            .on("zoom", draw)
+            .on("zoomend", brushend);
+
+        /*
+        * ========================================================================
+        *  Define the SVG area ("vis") and append all the layers
+        * ========================================================================
+        */
+
+        // === the main components === //
+
+        var vis = d3.select("#metric-simulacion-H").append("svg")
+            .attr("width", width + margin.left + margin.right)
+            .attr("height", height + margin.top + margin.bottom)
+            .attr("class", "metric-chart-sim");
+        // CB -- "l ine-chart" -- CB //
+
+        vis.append("defs").append("clipPath")
+            .attr("id", "clip")
+            .append("rect")
+            .attr("width", width)
+            .attr("height", height);
+        // clipPath is used to keep l ine and area from moving outside of plot area when user zooms/scrolls/brushes
+
+        var context = vis.append("g")
+            .attr("class", "context_sim")
+            .attr("transform", "translate(" + margin_context.left + "," + margin_context.top + ")");
+
+        var focus = vis.append("g")
+            .attr("class", "focus_sim")
+            .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+        var focusTooltip = vis.append("g")
+            .attr("class", "focus")
+            .style("display", "none");
+        //tooltip para reportados y proyección
+        var focusTooltip_report = vis.append("g")
+            .attr("class", "focus")
+            .style("display", "none");
+
+        var rect = vis.append("svg:rect")
+            .attr("class", "pane_sim")
+            .attr("width", width)
+            .attr("height", height)
+            .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+            .on("mouseover", function () {
+                focusTooltip.style("display", null);
+                focusTooltip_report.style("display", null);
+            })
+            .on("mouseout", function () {
+                focusTooltip.style("display", "none");
+                focusTooltip_report.style("display", "none");
+            })
+            .on("mousemove", mousemove)
+            .call(zoom)
+            .call(draw);
+
+        // === current date range text & zoom buttons === //
+
+        var display_range_group = vis.append("g")
+            .attr("id", "buttons_group_sim")
+            .attr("transform", "translate(" + 0 + "," + 0 + ")");
+
+        if (screen.width > 800) {
+            var expl_text = display_range_group.append("text")
+                .text("Date range: ")
+                .style("text-anchor", "start")
+                .attr("transform", "translate(" + 20 + "," + 10 + ")");
+
+            display_range_group.append("text")
+                .attr("id", "displayDates_sim_H")
+                .text(DateFormat2(dataXrange[0]) + " - " + DateFormat2(dataXrange[1]))
+                .style("text-anchor", "start")
+                .attr("transform", "translate(" + 122 + "," + 10 + ")");
+
+            var expl_text_line = display_range_group.append("text")
+                .text("Click Hide/View Projections --> ")
+                .style("text-anchor", "start")
+                .attr("transform", "translate(" + (optwidth / 3.6) + "," + 10 + ")");
+        };
+
+        // === the zooming/scaling buttons === //
+
+        var button_height = 20;
+
+        // don't show year button if < 1 year of data
+        var dateRange = dataXrange[1] - dataXrange[0],
+            ms_in_year = 31540000000;
+
+        var button = display_range_group.selectAll("g")
+            .data(lineas_text)
+            .enter().append("g")
+            .attr("class", function (d, i) { return "scale_button " + lineas[i]; })
+            .attr("transform", function (d, i) { return "translate(" + (optwidth - 25 - ((button_width * (i + 1) + 10))) + ",0)"; })
+            .on("click", ocultar_linea);
+
+        button.append("rect")
+            .attr("width", button_width)
+            .attr("height", button_height)
+            .attr("id", function (d, i) { return "scale_button_" + lineas[i] + "_H"; })
+            .attr("rx", 1)
+            .attr("ry", 1);
+
+        button.append("text")
+            .attr("dy", (button_height / 2 + 3))
+            .attr("dx", button_width / 2)
+            .attr("class", "scale_button")
+            .style("text-anchor", "middle")
+            .style("cursor", "pointer")
+            .attr("fill", "#FFF")
+            .text(function (d) { return d; });
+
+        /* === focus chart === */
+
+        //AREA
+         focus.append("path")
+             .datum(dataset)
+             .attr("class", "area")
+             .attr("d", CapacidadMax);
+
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "area_proy")
+            .attr("d", Proyeccion);
+
+        //explicación
+
+        focus.append("g")
+            .attr("class", "y axis")
+            .call(yAxis)
+            .attr("transform", "translate(" + (width) + ", 0)");
+
+        focus.append("g")
+            .attr("class", "x axis")
+            .attr("transform", "translate(0," + (height + 10) + ")")
+            .call(xAxis);
+
+        //lineas de proyección
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "line")
+            .style("stroke-dasharray", ("5"))  // <== This line here!!
+            .attr("id", "line")
+            .attr("d", line);
+
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "line_eq")
+            .style("stroke-dasharray", ("5"))  // <== This line here!!
+            .attr("id", "line_eq_H")
+            .attr("d", line_eq);
+
+        //semanas
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "line_X2w")
+            .style("stroke-dasharray", ("5"))  // <== This line here!!
+            .attr("id", "line_X2w_H")
+            .attr("d", line_X2w);
+
+        //focus.append("path")
+        //    .datum(dataset)
+        //    .attr("class", "line_X4w")
+        //    .style("stroke-dasharray", ("5"))  // <== This line here!!
+        //    .attr("id", "line_X4w")
+        //    .attr("d", line_X4w);
+
+        //cuartil
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "line_q25")
+            .style("stroke-dasharray", ("5"))  // <== This line here!!
+            .attr("id", "line_q25_H")
+            .attr("d", line_q25);
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "line_q75")
+            .style("stroke-dasharray", ("5"))  // <== This line here!!
+            .attr("id", "line_q75_H")
+            .attr("d", line_q75);
+
+        //porcentaje
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "line_X10p")
+            .style("stroke-dasharray", ("5"))  // <== This line here!!
+            .attr("id", "line_X10p_H")
+            .attr("d", line_X10p);
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "line_X20p")
+            .style("stroke-dasharray", ("5"))  // <== This line here!!
+            .attr("id", "line_X20p_H")
+            .attr("d", line_X20p);
+
+        focus.append("path")
+            .datum(dataset)
+            .attr("class", "dailyR")
+            .attr("id", "dailyR")
+            .attr("d", dailyH);
+
+        focus.append("text")
+            .attr("class", "text_capacidadH")
+            .attr("id", "text_capacidadH")
+            .text("Maximo de camas: " + dataset[0].CapacidadMax + " (" + dataset[0].FechaCapacidadMax + ")")
+            .attr("x", (165))
+            .attr("y", y(dataset[0].CapacidadMax))
+            .attr("y1", y(dataset[0].CapacidadMax))
+            .attr("dy", "2em")
+            .style("fill", "black")
+            .style("font-weight", "bold")
+            .style("text-anchor", "middle");
+
+        focus.append("text")
+            .attr("class", "text_simulado")
+            .attr("id", "text_simulado")
+            .text("<- Simulated ")
+            .attr("x", (x(marker) - 40))
+            .attr("y", 0)
+            .attr("dy", "2em")
+            .style("fill", "#808080")
+            .style("font-weight", "bold")
+            .style("font-size", "12px")
+            .style("text-anchor", "middle");
+
+        focus.append("text")
+            .attr("class", "text_proyectado")
+            .attr("id", "text_proyectado")
+            .text("Projected ->")
+            .attr("x", (x(marker) + 45))
+            .attr("y", 0)
+            .attr("dy", "2em")
+            .style("fill", "#808080")
+            .style("font-weight", "bold")
+            .style("font-size", "12px")
+            .style("text-anchor", "middle");
+
+        focus.append("line")
+            .attr("class", "marker")
+            .attr("x1", x(marker))
+            .attr("y1", 0)
+            .attr("x2", x(marker))
+            .attr("y2", height)
+            .style("stroke-width", 2)
+            .style("stroke", "#808080");
+
+        //Add the scatterplot
+        // circles
+        focus.selectAll(".dot")
+            .data(dataset)
+            .enter().append("circle")
+            .filter(function (d) { return d.Hospitalizados > 0 })
+            .attr("r", 3)
+            .attr("class", "dot")
+            .attr("id", "dailyR")
+            .style("fill", "#FFFFFF")
+            .style("stroke", "black")
+            .style("stroke-width", 0.5)
+            .attr("cx", function (d) { return x(d.fecha); })
+            .attr("cy", function (d) { return y(d.Hospitalizados); })
+            .on("mouseover", function (d) { show_tooltip(d) })
+            .on("mouseout", function (d) { hide_tooltip(d) });
+
+        /*-------------------
+        ------ Tooltip-------
+        -------------------*/
+        focusTooltip.append("circle")
+            .attr("class", "tooltip_grap-circle")
+            .attr("x", 10)
+            .attr("y", 10)
+            .attr("r", 5);
+
+        // reportados y proyectados
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-reportados")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "black")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-proy")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "#1900ff")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-q75")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "#ff0000")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-q25")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "#009719")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-X10p")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "#97008f")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-X20p")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "#e134f8")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-eq")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "#039bb6")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        focusTooltip_report.append("circle")
+            .attr("class", "tooltip_grap-circle-X2w")
+            .attr("cx", 1)
+            .attr("cy", 1)
+            .style("fill", "#FFFFFF")
+            .style("stroke", "#c50000")
+            .style("stroke-width", 1.5)
+            .attr("r", 5);
+
+        //descripciones
+        focusTooltip.append("rect")
+            .attr("class", "tooltip_grap")
+            .attr("width", 100)
+            .attr("height", 100)
+            .attr("x", 0)
+            .attr("y", 0)
+            .attr("rx", 4)
+            .attr("ry", 4);
+
+        focusTooltip_report.append("rect")
+            .attr("class", "tooltip_grap")
+            .attr("width", 1)
+            .attr("height", 1)
+            .attr("x", 0)
+            .attr("y", 0)
+            .attr("rx", 4)
+            .attr("ry", 4);
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-date")
+            .attr("x", 8)
+            .attr("y", 18)
+            .text("Fecha:");
+
+        //proyección
+        focusTooltip.append("rect")
+            .attr("class", "dailyR")
+            .attr("width", 14)
+            .attr("height", 5)
+            .attr("x", 4)
+            .attr("y", 28)
+            .style("fill", "#1900ff");
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 35)
+            .attr("class", "tooltip_grap-des-P")
+            .text("Projected:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-likes")
+            .attr("x", 100)
+            .attr("y", 35);
+
+        //Reportados
+        focusTooltip.append("circle")
+            .attr("class", "tooltip_grap-circle-reportados")
+            .style("fill", "#FFFFFF")
+            .style("stroke", "black")
+            .style("stroke-width", 0.5)
+            .attr("cx", 10)
+            .attr("cy", 45)
+            .attr("r", 3);
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 50)
+            .attr("class", "tooltip_grap-des-R")
+            .text("Reported:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-R")
+            .style("font-weight", "bold")
+            .attr("x", 100)
+            .attr("y", 50);
+
+        //percentiles
+        focusTooltip.append("rect")
+            .attr("class", "rec_line_q75")
+            .attr("width", 14)
+            .attr("height", 5)
+            .attr("x", 4)
+            .attr("y", 58)
+            .style("fill", "#ff0000");
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 65)
+            .attr("class", "tooltip_grap-des-q75")
+            .text("Percentil 75:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-q75")
+            .style("font-weight", "bold")
+            .attr("x", 100)
+            .attr("y", 65);
+
+        focusTooltip.append("rect")
+            .attr("class", "rec_line_q25")
+            .attr("width", 14)
+            .attr("height", 5)
+            .attr("x", 4)
+            .attr("y", 73)
+            .style("fill", "#009719");
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 80)
+            .attr("class", "tooltip_grap-des-q25")
+            .text("Percentil 25:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-q25")
+            .style("font-weight", "bold")
+            .attr("x", 100)
+            .attr("y", 80);
+
+
+        //10% 
+        focusTooltip.append("rect")
+            .attr("class", "rec_line_X10p")
+            .attr("width", 14)
+            .attr("height", 5)
+            .attr("x", 4)
+            .attr("y", 88)
+            .style("fill", "#97008f");
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 95)
+            .attr("class", "tooltip_grap-des-X10p")
+            .text("10% Aumento:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-X10p")
+            .style("font-weight", "bold")
+            .attr("x", 100)
+            .attr("y", 95);
+
+        //20%
+        focusTooltip.append("rect")
+            .attr("class", "rec_line_X20p")
+            .attr("width", 14)
+            .attr("height", 5)
+            .attr("x", 4)
+            .attr("y", 103)
+            .style("fill", "#e134f8");
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 110)
+            .attr("class", "tooltip_grap-des-X20p")
+            .text("Percentil 25:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-X20p")
+            .style("font-weight", "bold")
+            .attr("x", 100)
+            .attr("y", 110);
+
+        //eq
+        focusTooltip.append("rect")
+            .attr("class", "rec_line_eq")
+            .attr("width", 14)
+            .attr("height", 5)
+            .attr("x", 4)
+            .attr("y", 118)
+            .style("fill", "#039bb6");
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 125)
+            .attr("class", "tooltip_grap-des-eq")
+            .text("meseta:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-eq")
+            .style("font-weight", "bold")
+            .attr("x", 100)
+            .attr("y", 125);
+
+        //2 semanas
+        focusTooltip.append("rect")
+            .attr("class", "rec_line_X2w")
+            .attr("width", 14)
+            .attr("height", 5)
+            .attr("x", 4)
+            .attr("y", 135)
+            .style("fill", "#c50000");
+
+        focusTooltip.append("text")
+            .attr("x", 20)
+            .attr("y", 140)
+            .attr("class", "tooltip_grap-des-X2w")
+            .text("último mes:");
+
+        focusTooltip.append("text")
+            .attr("class", "tooltip_grap-X2w")
+            .style("font-weight", "bold")
+            .attr("x", 100)
+            .attr("y", 140);
+
+        /* === context_sim chart === */
+        context.append("path")
+            .datum(dataset)
+            .attr("class", "line")
+            .attr("d", line_context);
+
+        context.append("path")
+            .datum(dataset)
+            .attr("class", "dailyR")
+            .attr("d", line_context_H);
+
+        context.append("g")
+            .attr("class", "x axis")
+            .attr("transform", "translate(0," + height_context + ")")
+            .call(xAxis_context);
+
+        /* === brush (part of context chart)  === */
+
+        var brushg = context.append("g")
+            .attr("class", "x brush")
+            .call(brush);
+
+        brushg.selectAll(".extent")
+            .attr("y", -6)
+            .attr("height", height_context + 8);
+        // .extent is the actual window/rectangle showing what's in focus
+
+        brushg.selectAll(".resize")
+            .append("rect")
+            .attr("class", "handle")
+            .attr("transform", "translate(0," + -3 + ")")
+            .attr('rx', 2)
+            .attr('ry', 2)
+            .attr("height", height_context + 6)
+            .attr("width", 3);
+
+        brushg.selectAll(".resize")
+            .append("rect")
+            .attr("class", "handle-mini")
+            .attr("transform", "translate(-2,8)")
+            .attr('rx', 3)
+            .attr('ry', 3)
+            .attr("height", (height_context / 2))
+            .attr("width", 7);
+
+        // allows zooming before any brush action
+        line_eq.active = false;
+        zoom.x(x);
+
+        /*
+        * ========================================================================
+        *  Functions
+        * ========================================================================
+        */
+
+        // === tick/date formatting functions ===
+        // from: https://stackoverflow.com/questions/20010864/d3-axis-labels-become-too-fine-grained-when-zoomed-in
+
+        function timeFormat(formats) {
+            return function (date) {
+                var i = formats.length - 1, f = formats[i];
+                while (!f[1](date)) f = formats[--i];
+                return f[0](date);
+            };
+        };
+
+        function customTickFunction(t0, t1, dt) {
+            var labelSize = 42; //
+            var maxTotalLabels = Math.floor(width / labelSize);
+
+            function step(date, offset) {
+                date.setMonth(date.getMonth() + offset);
+            }
+
+            var time = d3.time.month.ceil(t0), times = [], monthFactors = [1, 3, 4, 12];
+            while (time < t1) times.push(new Date(+time)), step(time, 1);
+            var timesCopy = times;
+            var i;
+            for (i = 0; times.length > maxTotalLabels; i++)
+                times = _.filter(timesCopy, function (d) {
+                    return (d.getMonth()) % monthFactors[i] == 0;
+                });
+            return times;
+        };
+
+        // === brush and zoom functions ===
+
+        function brushed() {
+
+            x.domain(brush.empty() ? x2.domain() : brush.extent());
+            //lineas
+            focus.select(".line").attr("d", line);
+            focus.select(".line_eq").attr("d", line_eq);
+            focus.select(".line_X2w").attr("d", line_X2w);
+            //focus.select(".line_X4w").attr("d", line_X4w);
+            focus.select(".line_q25").attr("d", line_q25);
+            focus.select(".line_q75").attr("d", line_q75);
+            focus.select(".line_X10p").attr("d", line_X10p);
+            focus.select(".line_X20p").attr("d", line_X20p);
+            focus.select(".area_proy").attr("d", Proyeccion);
+            focus.select(".dailyR").attr("d", dailyH);
+            focus.select(".area").attr("d", CapacidadMax);
+            focus.select(".x.axis").call(xAxis);
+            focus.selectAll(".dot")
+                .filter(function (d) { return d.Hospitalizados > 0 })
+                .attr("cx", function (d) { return x(d.fecha); })
+                .attr("cy", function (d) { return y(d.Hospitalizados); });
+            focus.select(".text_CapacidadH")
+                .attr("y", y(dataset[0].CapacidadMax))
+                .attr("y1", y(dataset[0].CapacidadMax));
+            focus.select(".marker")
+                .attr("x1", x(marker))
+                .attr("x2", x(marker));
+            focus.select(".text_simulado")
+                .attr("x", (x(marker) - 40));
+            focus.select(".text_proyectado")
+                .attr("x", (x(marker) + 45));
+            // Reset zoom scale's domain
+            zoom.x(x);
+            updateDisplayDates();
+            setYdomain();
+        };
+
+        function draw() {
+            x.domain(brush.empty() ? x_init.domain() : brush.extent());
+            setYdomain();
+            //lineas
+            focus.select(".line").attr("d", line);
+            focus.select(".line_eq").attr("d", line_eq);
+            focus.select(".line_X2w").attr("d", line_X2w);
+            //focus.select(".line_X4w").attr("d", line_X4w);
+            focus.select(".line_q25").attr("d", line_q25);
+            focus.select(".line_q75").attr("d", line_q75);
+            focus.select(".line_X10p").attr("d", line_X10p);
+            focus.select(".line_X20p").attr("d", line_X20p);
+            focus.select(".area_proy").attr("d", Proyeccion);
+            focus.select(".dailyR").attr("d", dailyH);
+            focus.select(".area").attr("d", CapacidadMax);
+            focus.select(".x.axis").call(xAxis);
+            focus.selectAll(".dot")
+                .filter(function (d) { return d.Hospitalizados > 0 })
+                .attr("cx", function (d) { return x(d.fecha); })
+                .attr("cy", function (d) { return y(d.Hospitalizados); });
+            focus.select(".text_CapacidadH")
+                .attr("y", y(dataset[0].CapacidadMax))
+                .attr("y1", y(dataset[0].CapacidadMax));
+            focus.select(".marker")
+                .attr("x1", x(marker))
+                .attr("x2", x(marker));
+            focus.select(".text_simulado")
+                .attr("x", (x(marker) - 40));
+            focus.select(".text_proyectado")
+                .attr("x", (x(marker) + 45));
+            //focus.select(".y.axis").call(yAxis);
+            // Force changing brush range
+            brush.extent(x.domain());
+            vis.select(".brush").call(brush);
+            // and update the text showing range of dates.
+            updateDisplayDates();
+        };
+
+        function brushend() {
+            // when brush stops moving:
+
+            // check whether chart was scrolled out of bounds and fix,
+            var b = brush.extent();
+            var out_of_bounds = brush.extent().some(function (e) { return e < mindate | e > maxdate; });
+            if (out_of_bounds) { b = moveInBounds(b) };
+
+        };
+
+        function updateDisplayDates() {
+
+            var b = brush.extent();
+            // update the text that shows the range of displayed dates
+            var localBrushDateStart = (brush.empty()) ? DateFormat2(dataXrange[0]) : DateFormat2(b[0]),
+                localBrushDateEnd = (brush.empty()) ? DateFormat2(dataXrange[1]) : DateFormat2(b[1]);
+
+            // Update start and end dates in upper right-hand corner
+            d3.select("#displayDates_sim_H")
+                .text(localBrushDateStart == localBrushDateEnd ? localBrushDateStart : localBrushDateStart + " - " + localBrushDateEnd);
+        };
+
+        function moveInBounds(b) {
+            // move back to boundaries if user pans outside min and max date.
+
+            var ms_in_year = 31536000000,
+                brush_start_new,
+                brush_end_new;
+
+            if (b[0] < mindate) { brush_start_new = mindate; }
+            else if (b[0] > maxdate) { brush_start_new = new Date(maxdate.getTime() - ms_in_year); }
+            else { brush_start_new = b[0]; };
+
+            if (b[1] > maxdate) { brush_end_new = maxdate; }
+            else if (b[1] < mindate) { brush_end_new = new Date(mindate.getTime() + ms_in_year); }
+            else { brush_end_new = b[1]; };
+
+            brush.extent([brush_start_new, brush_end_new]);
+
+            brush(d3.select(".brush").transition());
+            brushed();
+            draw();
+
+            return (brush.extent())
+        };
+        /**************** SUPER IMPORTANTE PARA LA ESCALA *************************/
+        //escalar
+        function setYdomain() {
+            // get the min and max date in focus
+            var xleft = new Date(x.domain()[0]);
+            var xright = new Date(x.domain()[1]);
+            // a function that finds the nearest point to the right of a point
+            var bisectDate = d3.bisector(function (d) { return d.fecha; }).right;
+
+            // get the y value of the line at the left edge of view port:
+            var iL = bisectDate(dataset, xleft);
+
+            if (dataset[iL] !== undefined && dataset[iL - 1] !== undefined) {
+
+                var left_dateBefore = dataset[iL - 1].fecha,
+                    left_dateAfter = dataset[iL].fecha;
+                if (dataset[iL].mejor === null) {
+                    var intfun = d3.interpolateNumber(0, dataset[iL].Hospitalizados);
+                } else {
+                    var intfun = d3.interpolateNumber(dataset[iL - 1].q75, dataset[iL].peor);
+                }
+                var yleft = intfun((xleft - left_dateBefore) / (left_dateAfter - left_dateBefore));
+            } else {
+                var yleft = 0;
+            }
+
+            // get the x value of the line at the right edge of view port:
+            var iR = bisectDate(dataset, xright);
+            if (dataset[iR] !== undefined && dataset[iR - 1] !== undefined) {
+
+                var right_dateBefore = dataset[iR - 1].fecha,
+                    right_dateAfter = dataset[iR].fecha;
+                if (dataset[iR].mejor === null) {
+                    var intfun = d3.interpolateNumber(0, dataset[iR].Hospitalizados);
+                } else {
+                    var intfun = d3.interpolateNumber(dataset[iR - 1].q75, dataset[iR].peor);
+                }
+                var yright = intfun((xright - right_dateBefore) / (right_dateAfter - right_dateBefore));
+            } else {
+                var yright = 0;
+            }
+
+            // get the y values of all the actual data points that are in view
+            var dataSubset = dataset.filter(function (d) { return d.fecha >= xleft && d.fecha <= xright; });
+            var countSubset = [];
+            dataSubset.map(function (d) {
+                if (d.q75 === null) {
+                    countSubset.push(d.Hospitalizados);
+                } else {
+                    countSubset.push(d.peor);
+                }
+            });
+
+            // add the edge values of the line to the array of counts in view, get the max y;
+            countSubset.push(yleft);
+            countSubset.push(yright);
+            var ymax_new = d3.max(countSubset);
+
+            if (ymax_new == 0) {
+                ymax_new = dataYrange[1];
+            }
+
+            // reset and redraw the yaxis
+            y.domain([0, ymax_new * 1.05]);
+            focus.select(".y.axis").call(yAxis);
+
+        };
+
+        function mousemove() {
+            var bisectDate = d3.bisector(function (d) { return d.fecha; }).right;
+            var x0 = x.invert(d3.mouse(this)[0]),
+                i = bisectDate(dataset, x0);
+            d0 = dataset[i - 1],
+                d1 = dataset[i];
+            d = x0 - d0.fecha > d1.fecha - x0 ? d1 : d0;
+
+            //la X se ejecuta siempre
+            var x_new_R = x(d.fecha) + 20;
+
+            //definir X
+            if (d.proy == null) {
+                var x_new = x(d.fecha) + 20;
+                var x_cicle = x(d.fecha) + 20;
+                if (d.H == null) {
+                    var y_new = y(d.Hospitalizados) + 20;
+                } else {
+                    var y_new = y(d.H) + 20;
+                };
+                var proyeccion = Math.round(d.H);
+                var x_circle = 5;
+                var texto = "Simulated";
+                var new_widht = 130;
+                var new_height = 70;
+            } else {
+                var x_new = x(d.fecha) - 180;
+                var x_cicle = x(d.fecha) - 180;
+                var y_new = y(d.proy) + 20;
+                var proyeccion = Math.round(d.proy);
+                var percentil75 = Math.round(d.q75);
+                var percentil25 = Math.round(d.q25);
+                var X10p = Math.round(d.X10p);
+                var eq = Math.round(d.eq);
+                var X2w = Math.round(d.X2w);
+                var x_circle = 0;
+                var texto = "Projected:";
+                var new_widht = 200;
+                var new_height = 145;
+            }
+
+            //visualizar reportados
+            if (d.Hospitalizados != null) {
+                var x_circle_fallecidos = 5
+                var y_new_R = y(d.Hospitalizados) + 20;
+                focusTooltip.select(".tooltip_grap-des-R").text("hospitalized:");
+                focusTooltip.select(".tooltip_grap-R").text(Math.round(d.Hospitalizados));
+                focusTooltip_report.select(".tooltip_grap-circle-reportados").attr("r", 5);
+                focusTooltip.select(".tooltip_grap-circle-reportados").attr("r", 5);
+            } else {
+                var x_circle_fallecidos = 0
+                var y_new_R = 0;
+                focusTooltip.select(".tooltip_grap-des-R").text("hospitalized: -");
+                focusTooltip.select(".tooltip_grap-R").text("");
+                //focusTooltip_report.select(".tooltip_grap-circle").attr("r", 0);
+                focusTooltip.select(".tooltip_grap-circle-reportados").attr("r", 0);
+                focusTooltip_report.select(".tooltip_grap-circle-reportados").attr("r", 0);
+            }
+
+            //visualizar percentil 75
+            if (d.q75 != null && !(line_q75.active)) {
+                var y_new_q75 = y(d.q75) + 20;
+                focusTooltip.select(".tooltip_grap-des-q75").text("75th Percentile:");
+                focusTooltip.select(".tooltip_grap-q75").text(percentil75);
+                focusTooltip_report.select(".tooltip_grap-circle-q75").attr("r", 5);
+                focusTooltip.select(".tooltip_grap-circle-q75").attr("r", 5);
+                focusTooltip.select(".rec_line_q75").attr("width", 14);
+            } else {
+                var y_new_q75 = 0;
+                focusTooltip.select(".tooltip_grap-des-q75").text("");
+                focusTooltip.select(".tooltip_grap-q75").text("");
+                //focusTooltip_report.select(".tooltip_grap-circle").attr("r", 0);
+                focusTooltip.select(".tooltip_grap-circle-q75").attr("r", 0);
+                focusTooltip_report.select(".tooltip_grap-circle-q75").attr("r", 0);
+                focusTooltip.select(".rec_line_q75").attr("width", 0);
+            }
+
+            //visualizar percentil 25
+            if (d.q25 != null && !(line_q25.active)) {
+                var y_new_q25 = y(d.q25) + 20;
+                focusTooltip.select(".tooltip_grap-des-q25").text("25th Percentil:");
+                focusTooltip.select(".tooltip_grap-q25").text(percentil25);
+                focusTooltip_report.select(".tooltip_grap-circle-q25").attr("r", 5);
+                focusTooltip.select(".tooltip_grap-circle-q25").attr("r", 5);
+                focusTooltip.select(".rec_line_q25").attr("width", 14);
+            } else {
+                var y_new_q25 = 0;
+                focusTooltip.select(".tooltip_grap-des-q25").text("");
+                focusTooltip.select(".tooltip_grap-q25").text("");
+                //focusTooltip_report.select(".tooltip_grap-circle").attr("r", 0);
+                focusTooltip.select(".tooltip_grap-circle-q25").attr("r", 0);
+                focusTooltip_report.select(".tooltip_grap-circle-q25").attr("r", 0);
+                focusTooltip.select(".rec_line_q25").attr("width", 0);
+            }
+
+            //visualizar 10%
+            if (d.X10p != null && (line_X10p.active)) {
+                var y_new_X10p = y(d.X10p) + 20;
+                focusTooltip.select(".tooltip_grap-des-X10p").text("10% increance:");
+                focusTooltip.select(".tooltip_grap-X10p").text(X10p);
+                focusTooltip_report.select(".tooltip_grap-circle-X10p").attr("r", 5);
+                focusTooltip.select(".tooltip_grap-circle-X10p").attr("r", 5);
+                focusTooltip.select(".rec_line_X10p").attr("width", 14);
+            } else {
+                var y_new_X10p = 0;
+                focusTooltip.select(".tooltip_grap-des-X10p").text("");
+                focusTooltip.select(".tooltip_grap-X10p").text("");
+                //focusTooltip_report.select(".tooltip_grap-circle").attr("r", 0);
+                focusTooltip.select(".tooltip_grap-circle-X10p").attr("r", 0);
+                focusTooltip_report.select(".tooltip_grap-circle-X10p").attr("r", 0);
+                focusTooltip.select(".rec_line_X10p").attr("width", 0);
+            }
+
+            //visualizar 20%
+            if (d.X20p != null && (line_X20p.active)) {
+                var y_new_X20p = y(d.X20p) + 20;
+                focusTooltip.select(".tooltip_grap-des-X20p").text("20% reduction:");
+                focusTooltip.select(".tooltip_grap-X20p").text(X10p);
+                focusTooltip_report.select(".tooltip_grap-circle-X20p").attr("r", 5);
+                focusTooltip.select(".tooltip_grap-circle-X20p").attr("r", 5);
+                focusTooltip.select(".rec_line_X20p").attr("width", 14);
+            } else {
+                var y_new_X20p = 0;
+                focusTooltip.select(".tooltip_grap-des-X20p").text("");
+                focusTooltip.select(".tooltip_grap-X20p").text("");
+                //focusTooltip_report.select(".tooltip_grap-circle").attr("r", 0);
+                focusTooltip.select(".tooltip_grap-circle-X20p").attr("r", 0);
+                focusTooltip_report.select(".tooltip_grap-circle-X20p").attr("r", 0);
+                focusTooltip.select(".rec_line_X20p").attr("width", 0);
+            }
+
+            //eq - meseta
+            if (d.eq != null && (line_eq.active)) {
+                var y_new_eq = y(d.eq) + 20;
+                focusTooltip.select(".tooltip_grap-des-eq").text("Plateau:");
+                focusTooltip.select(".tooltip_grap-eq").text(eq);
+                focusTooltip_report.select(".tooltip_grap-circle-eq").attr("r", 5);
+                focusTooltip.select(".tooltip_grap-circle-eq").attr("r", 5);
+                focusTooltip.select(".rec_line_eq").attr("width", 14);
+            } else {
+                var y_new_eq = 0;
+                focusTooltip.select(".tooltip_grap-des-eq").text("");
+                focusTooltip.select(".tooltip_grap-eq").text("");
+                //focusTooltip_report.select(".tooltip_grap-circle").attr("r", 0);
+                focusTooltip.select(".tooltip_grap-circle-eq").attr("r", 0);
+                focusTooltip_report.select(".tooltip_grap-circle-eq").attr("r", 0);
+                focusTooltip.select(".rec_line_eq").attr("width", 0);
+            }
+
+            //2 semanas
+            if (d.X2w != null && (line_X2w.active)) {
+                var y_new_X2w = y(d.X2w) + 20;
+                focusTooltip.select(".tooltip_grap-des-X2w").text("Last month:");
+                focusTooltip.select(".tooltip_grap-X2w").text(X2w);
+                focusTooltip_report.select(".tooltip_grap-circle-X2w").attr("r", 5);
+                focusTooltip.select(".tooltip_grap-circle-X2w").attr("r", 5);
+                focusTooltip.select(".rec_line_X2w").attr("width", 14);
+            } else {
+                var y_new_X2w = 0;
+                focusTooltip.select(".tooltip_grap-des-X2w").text("");
+                focusTooltip.select(".tooltip_grap-X2w").text("");
+                //focusTooltip_report.select(".tooltip_grap-circle").attr("r", 0);
+                focusTooltip.select(".tooltip_grap-circle-X2w").attr("r", 0);
+                focusTooltip_report.select(".tooltip_grap-circle-X2w").attr("r", 0);
+                focusTooltip.select(".rec_line_X2w").attr("width", 0);
+            }
+
+            //circulos
+            focusTooltip_report.select(".tooltip_grap-circle-reportados").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-reportados").attr("cy", y_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-proy").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-proy").attr("cy", y_new);
+            focusTooltip_report.select(".tooltip_grap-circle-q75").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-q75").attr("cy", y_new_q75);
+            focusTooltip_report.select(".tooltip_grap-circle-q25").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-q25").attr("cy", y_new_q25);
+            focusTooltip_report.select(".tooltip_grap-circle-X10p").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-X10p").attr("cy", y_new_X10p);
+            focusTooltip_report.select(".tooltip_grap-circle-X20p").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-X20p").attr("cy", y_new_X20p);
+            focusTooltip_report.select(".tooltip_grap-circle-eq").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-eq").attr("cy", y_new_eq);
+            focusTooltip_report.select(".tooltip_grap-circle-X2w").attr("cx", x_new_R);
+            focusTooltip_report.select(".tooltip_grap-circle-X2w").attr("cy", y_new_X2w);
+
+            //tooltip
+            focusTooltip.select(".tooltip_grap").attr("width", new_widht);
+            focusTooltip.select(".tooltip_grap").attr("height", new_height);
+            focusTooltip.select(".tooltip_grap-des-P").text(texto);
+            focusTooltip.attr("transform", "translate(" + x_new + "," + y_new + ")");
+            //focusTooltip_report.attr("transform", "translate(" + x_new_R + "," + y_new_R + ")");
+            focusTooltip.select(".tooltip_grap-date").text(DateFormat2(d.fecha));
+            focusTooltip.select(".tooltip_grap-likes").text(proyeccion);
+            focusTooltip.select(".tooltip_grap-circle").attr("r", x_circle);
+        };
+
+        //visible e invisible, linea
+        function ocultar_linea(d, i) {
+            var b = brush.extent();
+            switch (i) {
+                case 5:
+                    var activeL = line_eq.active ? true : false, //visible inicial false
+                        newOpacity = activeL ? 0 : 1;
+                    d3.select("#line_eq_H").style("opacity", newOpacity);
+                    line_eq.active = !(activeL);
+                    if (activeL) {
+                        d3.select("#scale_button_line_eq_H").style("fill", "#AAA");
+                    } else {
+                        d3.select("#scale_button_line_eq_H").style("fill", "#039bb6");
+                    };
+                    break;
+                case 4:
+                    var activeL = line_q25.active ? false : true, //visible inicial
+                        newOpacity = activeL ? 0 : 1;
+                    d3.select("#line_q25_H").style("opacity", newOpacity);
+                    line_q25.active = activeL;
+                    if (activeL) {
+                        d3.select("#scale_button_line_q25_H").style("fill", "#AAA");
+                    } else {
+                        d3.select("#scale_button_line_q25_H").style("fill", "#009719");
+                    };
+                    break;
+                case 3:
+                    var activeL = line_q75.active ? false : true, //visible inicial
+                        newOpacity = activeL ? 0 : 1;
+                    d3.select("#line_q75_H").style("opacity", newOpacity);
+                    line_q75.active = activeL;
+                    if (activeL) {
+                        d3.select("#scale_button_line_q75_H").style("fill", "#AAA");
+                    } else {
+                        d3.select("#scale_button_line_q75_H").style("fill", "#ff0000");
+                    };
+                    break;
+                case 2:
+                    var activeL = line_X2w.active ? true : false,  //visible inicial false
+                        newOpacity = activeL ? 0 : 1;
+                    d3.select("#line_X2w_H").style("opacity", newOpacity);
+                    line_X2w.active = !(activeL);
+                    if (activeL) {
+                        d3.select("#scale_button_line_X2w_H").style("fill", "#AAA");
+                    } else {
+                        d3.select("#scale_button_line_X2w_H").style("fill", "#c50000");
+                    };
+                    break;
+                case 1:
+                    var activeL = line_X10p.active ? true : false, //visible inicial false
+                        newOpacity = activeL ? 0 : 1;
+                    d3.select("#line_X10p_H").style("opacity", newOpacity);
+                    line_X10p.active = !(activeL);
+                    if (activeL) {
+                        d3.select("#scale_button_line_X10p_H").style("fill", "#AAA");
+                    } else {
+                        d3.select("#scale_button_line_X10p_H").style("fill", "#97008f");
+                    };
+                    break;
+                case 0:
+                    var activeL = line_X20p.active ? true : false, //visible inicial false
+                        newOpacity = activeL ? 0 : 1;
+                    d3.select("#line_X20p_H").style("opacity", newOpacity);
+                    line_X20p.active = !(activeL);
+                    if (activeL) {
+                        d3.select("#scale_button_line_X20p_H").style("fill", "#AAA");
+                    } else {
+                        d3.select("#scale_button_line_X20p_H").style("fill", "#e134f8");
+                    };
+                    break;
+                default:
+            };
+            draw();
+        };
+
+        function FiltroNull(x) {
+            if (x == null) {
+                return True;
+            }
+            return False;
+        }
+
+    });
+</script>

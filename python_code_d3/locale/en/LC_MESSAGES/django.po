@@ -1,0 +1,445 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-12-23 09:47-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: d3ex/settings.py:122
+msgid "Español"
+msgstr "Spanish"
+
+#: d3ex/settings.py:123
+msgid "Inglés"
+msgstr "English"
+
+#: play/templates/base/page_header_menu.html:12
+msgid "Inicio"
+msgstr "Home"
+
+#: play/templates/base/page_header_menu.html:13
+#: play/templates/base/page_reportados_titulo.html:4
+msgid "Proyecciones"
+msgstr "Projections"
+
+#: play/templates/base/page_header_menu.html:15
+#: play/templates/base/page_reportados_titulo.html:39
+msgid "Reportados"
+msgstr "Reported"
+
+#: play/templates/base/page_header_menu.html:16
+#: play/templates/base/page_reportados_titulo.html:46
+msgid "Hospitalizados"
+msgstr "Hospitalized"
+
+#: play/templates/base/page_header_menu.html:17
+#: play/templates/base/page_reportados_titulo.html:53
+msgid "UTI"
+msgstr "UCI"
+
+#: play/templates/base/page_header_menu.html:18
+#: play/templates/base/page_reportados_titulo.html:60
+msgid "Fallecidos"
+msgstr "Deceased"
+
+#: play/templates/base/page_header_menu.html:21
+msgid "Nro. Reproducción Efectiva"
+msgstr "No. Effective Reproduction"
+
+#: play/templates/base/page_header_menu.html:22 play/templates/graph.html:58
+#: play/templates/prueba.html:59
+msgid "Proporciones"
+msgstr "Proportions"
+
+#: play/templates/base/page_header_menu.html:23
+msgid "Explicación Modelo"
+msgstr "Explanation Model"
+
+#: play/templates/base/page_header_menu.html:24 play/templates/graph.html:124
+#: play/templates/prueba.html:125
+msgid "Equipo"
+msgstr "Team"
+
+#: play/templates/base/page_header_menu.html:36
+msgid "Descargar Datos"
+msgstr "Download Data"
+
+#: play/templates/base/page_header_menu.html:49 play/templates/graph.html:10
+#: play/templates/prueba.html:10
+msgid "Proyecciones de Covid-19 en Paraguay"
+msgstr "Covid-19 projections in Paraguay"
+
+#: play/templates/base/page_header_menu.html:50
+msgid ""
+"La publicación se realizó en el marco del proyecto PINV20-40 cofinanciado "
+"por el Consejo Nacional de Ciencia y Tecnología (CONACYT) con recursos del "
+"FEEI"
+msgstr "The publication was made within the PINV20-40 project co-financed by the National Council of Science and Technology (CONACYT) with resources from the FEEI"
+
+#: play/templates/base/page_reportados_graficos.html:5
+msgid "Proyección de <b>posibles nuevos Infectados/Reportados diarios</b>"
+msgstr "Projection of <b>possible new Infected/Daily reported</b>"
+
+#: play/templates/base/page_reportados_graficos.html:14
+msgid ""
+"Proyección de <b>hospitalizados diarios</b> con capacidad ilimitada de camas"
+msgstr ""
+"Projection of <b>daily hospitalized</b> patients with unlimited bed capacity"
+
+#: play/templates/base/page_reportados_graficos.html:23
+#, fuzzy
+#| msgid ""
+#| "Proyección de <b>hospitalizados diarios</b> con capacidad ilimitada de "
+#| "camas"
+msgid ""
+"Proyección de <b>hospitalizados UTI diarios</b> con capacidad ilimitada de "
+"camas"
+msgstr ""
+"Projection of <b>daily UCI hospitalized</b> patients with unlimited bed capacity"
+
+#: play/templates/base/page_reportados_graficos.html:32
+#, fuzzy
+#| msgid "Proyección de <b>Fallecidos diarios</b>"
+msgid "Proyección de <b>Fallecidos diarios</b>"
+msgstr "<b>Daily death</b> projection"
+
+#: play/templates/base/page_reportados_titulo.html:9
+msgid "Seleccionar Escenario:"
+msgstr "Select Scenario:"
+
+#: play/templates/base/page_reportados_titulo.html:21
+msgid "Consultar Fecha:"
+msgstr "Check Date:"
+
+#: play/templates/base/page_reportados_titulo.html:33
+#: play/templates/base/page_reportados_titulo.html:159
+msgid "Proyección"
+msgstr "Projection"
+
+#: play/templates/base/page_reportados_titulo.html:69
+#, fuzzy
+#| msgid "Nro. Reproducción Efectiva"
+msgid "Número de reproducción Efectiva"
+msgstr "No. Effective Reproduction"
+
+#: play/templates/base/page_reportados_titulo.html:90
+msgid "Datos adicionales sobre gráficos"
+msgstr "Additional data on charts"
+
+#: play/templates/base/page_reportados_titulo.html:103
+msgid "Reportados diarios según datos proveídos por el MSPyBS."
+msgstr "Daily reported according to data provided by the MSPyBS."
+
+#: play/templates/base/page_reportados_titulo.html:109
+msgid "Escenarios con históricos de los ritmos de contagio en Paraguay"
+msgstr "Scenarios with historical rates of contagion in Paraguay"
+
+#: play/templates/base/page_reportados_titulo.html:119
+msgid "Escenario para la meseta (Número de reproducción igual a la unidad)."
+msgstr "Scenario for the plateau (Replay number equal to unity)."
+
+#: play/templates/base/page_reportados_titulo.html:128
+msgid ""
+"Escenario usando el histórico de ritmo de contagio bajo representativo en "
+"Paraguay."
+msgstr "Scenario using the representative low contagion rate history in Paraguay. "
+
+#: play/templates/base/page_reportados_titulo.html:137
+msgid ""
+"Escenario usando el histórico de ritmo de contagio alto representativo en "
+"Paraguay."
+msgstr "Scenario using the historical representative high contagion rate in Paraguay."
+
+#: play/templates/base/page_reportados_titulo.html:142
+msgid "Escenarios supuestos en caso de mantener las medidas actuales"
+msgstr "Scenarios assumed in case of maintaining current measures"
+
+#: play/templates/base/page_reportados_titulo.html:151
+msgid "Medidas del último mes"
+msgstr "Measurements of the last month"
+
+#: play/templates/base/page_reportados_titulo.html:153
+msgid "Escenario usando la transmisibilidad promedio del último mes."
+msgstr "Scenario using the average transmissibility of the last month."
+
+#: play/templates/base/page_reportados_titulo.html:162
+msgid "Proyección usando el último valor de la transmisibilidad."
+msgstr "Projection using the last value of the transmissibility."
+
+#: play/templates/base/page_reportados_titulo.html:168
+#, python-format
+msgid "10%% de aumento/relajamiento"
+msgstr "10%% increase / relax"
+
+#: play/templates/base/page_reportados_titulo.html:171
+#, python-format
+msgid ""
+"Escenario suponiendo que se relajan las medidas en un 10%% con respecto al "
+"último mes."
+msgstr ""
+"Scenario assuming that the measures are relaxed by 10%% with respect to the "
+"last month."
+
+#: play/templates/base/page_reportados_titulo.html:177
+#, python-format
+msgid "20%% de reducción/contención"
+msgstr "20%% reduction/containment"
+
+#: play/templates/base/page_reportados_titulo.html:180
+#, python-format
+msgid ""
+"Escenario suponiendo que se endurecen las medidas en un 20%% con respecto al "
+"último mes."
+msgstr "Scenario assuming that the measures are tightened by 20%% with respect to the last month."
+
+#: play/templates/base/page_reproduccion.html:4
+msgid "Número de Reproducción Efectivo"
+msgstr "No. Effective Reproduction"
+
+#: play/templates/base/page_reproduccion.html:8
+msgid ""
+"El número de reproducción efectivo, R, representa el número de casos nuevos "
+"que se genera a partir de un caso positivo."
+msgstr ""
+"The effective reproduction number, R, represents the number of new cases "
+"that is generated from a positive case."
+
+#: play/templates/base/page_reproduccion.html:9
+msgid ""
+"Este valor varía a lo largo del tiempo y se estiman en base a los datos "
+"oficiales de reportados por el Ministerio de Salud Pública y Bienestar "
+"Social de Paraguay."
+msgstr ""
+"This value varies over time and is estimated based on official data reported "
+"by the Ministry of Public Health and Social Welfare of Paraguay."
+
+#: play/templates/base/page_reproduccion.html:11
+msgid ""
+"Cuando R=1, cada caso positivo contagia apenas a una persona más y en este "
+"caso la epidemia se mantiene estable observándose una meseta en el número de "
+"casos."
+msgstr ""
+"When R = 1, each positive case infects only one more person and in this case "
+"the epidemic remains stable, observing a plateau in the number of cases."
+
+#: play/templates/base/page_reproduccion.html:13
+msgid ""
+"Cuando R es mayor a 1, cada caso positivo contagia a más de una persona y en "
+"este caso la epidemia se encuentra en expansión y resulta en un aumento de "
+"casos positivos."
+msgstr "When R is greater than 1, each positive case infects more than one person and in this case the epidemic is expanding and increases positive cases."
+
+#: play/templates/base/page_reproduccion.html:15
+msgid ""
+"Cuando R es menor a 1, cada caso positivo contagia (en promedio) a menos de "
+"una persona, y en este caso la epidemia se encuentra en contracción y "
+"resulta en una disminución de los casos positivos."
+msgstr "When R is less than 1, each positive case infects (on average) less than one person, and in this case the epidemic is in contraction and decreases positive cases."
+
+#: play/templates/graph.html:38 play/templates/prueba.html:38
+msgid "Susceptibles e Inmunes"
+msgstr "Susceptible and Immune"
+
+#: play/templates/graph.html:62 play/templates/prueba.html:63
+msgid ""
+"En la gráfica se observa la evolución de las proporciones de los casos "
+"positivos que pasan a casos de hospitalizados, unidad de cuidados intensivos "
+"y fallecidos:"
+msgstr ""
+"The graph shows the evolution of the proportions of positive cases that pass "
+"to be hospitalized, intensive care unit and deceased cases:"
+
+#: play/templates/graph.html:69 play/templates/prueba.html:70
+msgid "Proporción de casos hospitalizados que pasan a cuidados intensivos."
+msgstr ""
+"Proportion of hospitalized cases that are transferred to intensive care."
+
+#: play/templates/graph.html:75 play/templates/prueba.html:76
+msgid "Proporción de casos infectados que son hospitalizados."
+msgstr "Proportion of infected cases that are hospitalized."
+
+#: play/templates/graph.html:81 play/templates/prueba.html:82
+msgid "Proporción de casos en cuidados intensivos que fallecen."
+msgstr "Proportion of cases in intensive care who die."
+
+#: play/templates/graph.html:87 play/templates/prueba.html:88
+msgid ""
+"Proporción de casos hospitalizados que fallecen (sin pasar por cuidados "
+"intensivos)."
+msgstr ""
+"Proportion of hospitalized cases that die (without going through intensive "
+"care)."
+
+#: play/templates/graph.html:93 play/templates/prueba.html:94
+msgid "proporción de casos infectados que fallecen (sin ser hospitalizados)."
+msgstr "Proportion of infected cases that die (without being hospitalized)."
+
+#: play/templates/graph.html:95 play/templates/prueba.html:96
+#, python-format
+msgid ""
+"El área en color claro representa la incertidumbre con un intervalo de "
+"credibilidad del 95%%."
+msgstr ""
+"The light colored area represents the uncertainty with a 95%% credibility "
+"interval."
+
+#: play/templates/graph.html:111 play/templates/prueba.html:112
+msgid "Modelo"
+msgstr "Model"
+
+#: play/templates/graph.html:114 play/templates/prueba.html:115
+msgid ""
+"El modelo utilizado para las simulaciones es un modelo basado en "
+"compartimientos. Los detalles pueden consultarse en el siguiente enlace."
+msgstr ""
+"The model used for the simulations is a compartment-based model. Details can "
+"be found at the following link."
+
+#: play/templates/graph.html:116 play/templates/prueba.html:117
+msgid "Más detalles"
+msgstr "More details"
+
+#~ msgid "Messages"
+#~ msgstr "Messages"
+
+#~ msgid "Site Maps"
+#~ msgstr "Site Maps"
+
+#~ msgid "Static Files"
+#~ msgstr "Static Files"
+
+#~ msgid "Syndication"
+#~ msgstr "Syndication"
+
+#~ msgid "That page number is not an integer"
+#~ msgstr "That page number is not an integer"
+
+#~ msgid "That page number is less than 1"
+#~ msgstr "That page number is less than 1"
+
+#~ msgid "That page contains no results"
+#~ msgstr "That page contains no results"
+
+#~ msgid "Enter a valid value."
+#~ msgstr "Enter a valid value."
+
+#~ msgid "Enter a valid URL."
+#~ msgstr "Enter a valid URL."
+
+#~ msgid "Enter a valid integer."
+#~ msgstr "Enter a valid integer."
+
+#~ msgid "Enter a valid email address."
+#~ msgstr "Enter a valid email address."
+
+#~ msgid ""
+#~ "Enter a valid 'slug' consisting of letters, numbers, underscores or "
+#~ "hyphens."
+#~ msgstr ""
+#~ "Enter a valid 'slug' consisting of letters, numbers, underscores or "
+#~ "hyphens."
+
+#~ msgid ""
+#~ "Enter a valid 'slug' consisting of Unicode letters, numbers, underscores, "
+#~ "or hyphens."
+#~ msgstr ""
+#~ "Enter a valid 'slug' consisting of Unicode letters, numbers, underscores, "
+#~ "or hyphens."
+
+#~ msgid "Enter a valid IPv4 address."
+#~ msgstr "Enter a valid IPv4 address."
+
+#~ msgid "Enter a valid IPv6 address."
+#~ msgstr "Enter a valid IPv6 address."
+
+#~ msgid "Enter a valid IPv4 or IPv6 address."
+#~ msgstr "Enter a valid IPv4 or IPv6 address."
+
+#~ msgid "Enter only digits separated by commas."
+#~ msgstr "Enter only digits separated by commas."
+
+#~ msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+#~ msgstr "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+
+#~ msgid "Ensure this value is less than or equal to %(limit_value)s."
+#~ msgstr "Ensure this value is less than or equal to %(limit_value)s."
+
+#~ msgid "Ensure this value is greater than or equal to %(limit_value)s."
+#~ msgstr "Ensure this value is greater than or equal to %(limit_value)s."
+
+#, fuzzy
+#~| msgid ""
+#~| "Ensure this value has at least %(limit_value)d character (it has "
+#~| "%(show_value)d)."
+#~| msgid_plural ""
+#~| "Ensure this value has at least %(limit_value)d character (it has "
+#~| "%(show_value)d).Ensure this value has at least %(limit_value)d "
+#~| "characters (it has %(show_value)d)."
+#~ msgid ""
+#~ "Ensure this value has at least %(limit_value)d character (it has "
+#~ "%(show_value)d)."
+#~ msgid_plural ""
+#~ "Ensure this value has at least %(limit_value)d characters (it has "
+#~ "%(show_value)d)."
+#~ msgstr[0] ""
+#~ "Ensure this value has at least %(limit_value)d characters (it has "
+#~ "%(show_value)d)."
+#~ msgstr[1] ""
+#~ "Ensure this value has at least %(limit_value)d characters (it has "
+#~ "%(show_value)d)."
+
+#, fuzzy
+#~| msgid ""
+#~| "Ensure this value has at most %(limit_value)d character (it has "
+#~| "%(show_value)d)."
+#~| msgid_plural ""
+#~| "Ensure this value has at most %(limit_value)d character (it has "
+#~| "%(show_value)d).Ensure this value has at most %(limit_value)d characters "
+#~| "(it has %(show_value)d)."
+#~ msgid ""
+#~ "Ensure this value has at most %(limit_value)d character (it has "
+#~ "%(show_value)d)."
+#~ msgid_plural ""
+#~ "Ensure this value has at most %(limit_value)d characters (it has "
+#~ "%(show_value)d)."
+#~ msgstr[0] ""
+#~ "Ensure this value has at most %(limit_value)d characters (it has "
+#~ "%(show_value)d)."
+#~ msgstr[1] ""
+#~ "Ensure this value has at most %(limit_value)d characters (it has "
+#~ "%(show_value)d)."
+
+#~ msgid "Enter a number."
+#~ msgstr "Enter a number."
+
+#~ msgid "Ensure that there are no more than %(max)s digit in total."
+#~ msgid_plural "Ensure that there are no more than %(max)s digits in total."
+#~ msgstr[0] "Ensure that there are no more than %(max)s digit in total."
+#~ msgstr[1] "Ensure that there are no more than %(max)s digits in total."
+
+#~ msgid "Ensure that there are no more than %(max)s decimal place."
+#~ msgid_plural "Ensure that there are no more than %(max)s decimal places."
+#~ msgstr[0] "Ensure that there are no more than %(max)s decimal place."
+#~ msgstr[1] "Ensure that there are no more than %(max)s decimal places."
+
+#~ msgid "Duration"
+#~ msgstr "Duration"
+
+#~ msgid ""
+#~ "Proyección de <b>hospitalizados UTI diarios con capacidad ilimitada de "
+#~ "camas"
+#~ msgstr ""
+#~ "Projection of <b>daily ICU hospitalized</b> with unlimited bed capacity"

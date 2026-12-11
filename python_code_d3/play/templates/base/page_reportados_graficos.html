@@ -1,0 +1,40 @@
+{% load static %}
+{% load i18n %}
+<div class='container'>
+    <div class="row justify-content-center seccion_grap" id="Reportados">
+        <h2>{% trans "Projection of <b>possible new Infected/Daily reported</b>" %}</h2>
+        <div class="section-title">
+            <p class="description">
+            <div id="metric-simulacion"></div>
+            {% include 'base/d3_linear_proyR.html' %}
+            </p>
+        </div>
+    </div>
+    <div class="row justify-content-center seccion_grap" id="Hospitalizados">
+        <h2 class="title">{% trans "Projection of <b>daily hospitalized</b> patients with unlimited bed capacity" %}</h2>
+        <div class="col-md-12 col-lg-12 d-flex justify-content-center">
+            <p class="description">
+            <div id="metric-simulacion-H"></div>
+            {% include 'base/d3_linear_proyH.html' %}
+            </p>
+        </div>
+    </div>
+    <div class="row justify-content-center seccion_grap" id="UTI">
+        <h2 class="title">{% trans "Projection of <b>daily ICU hospitalized</b> patients with unlimited bed capacity" %}</h2>
+        <div class="col-md-12 col-lg-12 d-flex justify-content-center">
+            <p class="description">
+            <div id="metric-simulacion-U"></div>
+            {% include 'base/d3_linear_proyU.html' %}
+            </p>
+        </div>
+    </div>
+    <div class="row justify-content-center seccion_grap" id="Fallecidos">
+        <h2 class="title">{% trans "<b>Daily death</b> projection" %}</b></h2>
+        <div class="col-md-12 col-lg-12 d-flex justify-content-center">
+            <p class="description">
+            <div id="metric-simulacion-F"></div>
+            {% include 'base/d3_linear_proyF.html' %}
+            </p>
+        </div>
+    </div>
+</div>
